@@ -1,0 +1,86 @@
+# ===== ARM — Protecciones basicas =====
+
+# Sin listado de directorios
+Options -Indexes
+
+# Página 404 propia (Astro genera /404.html)
+ErrorDocument 404 /404.html
+
+# Forzar HTTPS sin provocar bucles detrás de proxies que ya sirven TLS
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteCond %{HTTPS} !=on
+	RewriteCond %{HTTP:X-Forwarded-Proto} !https
+	RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+	RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Entradas de bitácora nuevas (creadas desde el panel, sin rebuild):
+# si /bitacora/<slug>/ no existe como archivo/carpeta, usar el shell dinámico.
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteCond %{REQUEST_FILENAME} !-d
+	RewriteRule ^bitacora/([^/]+)/?$ /bitacora/post/index.html?slug=$1 [L,QSA]
+</IfModule>
+
+# Cabeceras de seguridad
+<IfModule mod_headers.c>
+	Header always set X-Content-Type-Options "nosniff"
+	Header always set X-Frame-Options "DENY"
+	Header always set Referrer-Policy "strict-origin-when-cross-origin"
+	Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+	Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+	Header always set Cross-Origin-Opener-Policy "same-origin"
+	# CSP real del sitio: los scripts y estilos propios van en línea (Astro los
+	# inserta en cada página), así que se permite 'unsafe-inline' solo para ellos.
+	# El resto de orígenes queda cerrado; las fuentes son locales.
+	Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+</IfModule>
+
+# Comprimir texto, CSS, JS y JSON sobre la marcha (cuando el servidor no precomprime)
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json application/xml
+	AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# Cache del navegador: los assets con huella (/_astro/*) nunca cambian de nombre,
+# los estáticos inmutables (img/fonts) duran mucho, y el HTML se revalida a diario.
+<IfModule mod_expires.c>
+	ExpiresActive On
+	ExpiresByType text/html "access plus 1 day"
+	ExpiresByType image/webp "access plus 30 days"
+	ExpiresByType image/jpeg "access plus 30 days"
+	ExpiresByType image/png "access plus 30 days"
+	ExpiresByType image/svg+xml "access plus 30 days"
+	ExpiresByType font/woff2 "access plus 1 year"
+	ExpiresByType text/css "access plus 1 year"
+	ExpiresByType application/javascript "access plus 1 year"
+	ExpiresByType video/mp4 "access plus 30 days"
+</IfModule>
+<IfModule mod_headers.c>
+	# HTML: revalida (ETag/Last-Modified mueven caché si cambia)
+	<FilesMatch "\.(html|xml)$">
+		Header set Cache-Control "no-cache, must-revalidate"
+	</FilesMatch>
+	# Assets versionados y estáticos: caché larga
+	<FilesMatch "\.(css|js|woff2|webp|jpe?g|png|svg|mp4)$">
+		Header set Cache-Control "public, max-age=2592000, immutable"
+	</FilesMatch>
+	# Datos editables desde el panel: siempre revalidar para que los cambios
+	# aparezcan sin rebuild ni purgar caché.
+	<FilesMatch "\.json$">
+		Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+	</FilesMatch>
+</IfModule>
+
+# Anti-hotlink: nadie incrusta imagenes/video fuera del sitio.
+# Se permite referer vacio, buscadores (Google Imagenes = trafico) y dominios propios.
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteCond %{HTTP_REFERER} !^$
+	RewriteCond %{HTTP_REFERER} !^https?://(www\.)?jose-alejandro-armenta-aguila\.genesysarts\.com [NC]
+	RewriteCond %{HTTP_REFERER} !^https?://([a-z0-9-]+\.)?(google|bing|duckduckgo)\. [NC]
+	RewriteCond %{HTTP_REFERER} !^https?://([a-z0-9-]+\.)?genesysarts\.com [NC]
+	RewriteRule \.(jpe?g|png|webp|gif|avif|svg|mp4)$ - [F,NC,L]
+</IfModule>

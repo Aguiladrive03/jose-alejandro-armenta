@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Lamina from '../components/Lamina.astro';
+import SmartImage from '../components/SmartImage.astro';
+
+const M = '/img/ilustracion/monstruos/';
+const H = '/img/ilustracion/huehues/';
+const vestuario = [
+	{ src: H + 'penacho.webp', t: 'Penacho' },
+	{ src: H + 'mascara-28055074371239.webp', t: 'Máscara' },
+	{ src: H + 'manto-28054996392072.webp', t: 'Manto' },
+	{ src: H + 'guantes-28054895069677.webp', t: 'Guantes' },
+	{ src: H + 'sombrero.webp', t: 'Sombrero' },
+];
+---
+<BaseLayout
+	title="José Alejandro Armenta | Artista visual y fotógrafo"
+	description="José Alejandro Armenta, artista visual y fotógrafo en Tlaxcala, México: fotografía de autos y vida cotidiana, ilustración digital, video mapping y montaje de exposiciones."
+	active="inicio" tono="t-calle" canonicalPath="/"
+>
+	<main id="contenido">
+		<section class="inicio t-calle">
+			<div class="nombre">
+				<h1 class="enorme"><span>José</span> <span>Alejandro</span> <span class="ap">Armenta</span></h1>
+			</div>
+			<p class="entrada quien">Artista visual y fotógrafo. Vivo en Tlaxcala: fotografío autos, desfiles y la vida de todos los días; también hago ilustración digital, video mapping y montaje de exposiciones.</p>
+			<Lamina class="calle" linea={M + '2a.webp'} color={M + '2-monstruo.webp'} x={56} y={52} encuadre="60% 50%" prop="var(--prop-calle, 4 / 3)" sizes="(min-width: 900px) 75vw, 170vw" prioridad
+				alt="Dibujo de una esquina de la ciudad, solo en línea sobre azul. Al encenderla aparece a color, con un monstruo agachado en la calle." />
+		</section>
+
+		<section class="seccion luz">
+			<div class="caja abre-luz">
+				<h2 class="grande">Buscar la luz es mi oficio.</h2>
+				<figure>
+					<div class="abre"><SmartImage src="/img/cotidiano/IMG_20251001_171716_923.webp" alt="Luz de una celosía proyectada sobre un muro" sizes="(min-width: 900px) 58vw, 100vw" /></div>
+					<figcaption>Vida cotidiana, 2025</figcaption>
+				</figure>
+			</div>
+			<figure class="sangre">
+				<div class="abre"><SmartImage src="/img/autos/autodromo/DSC_0046.webp" alt="Mustang fastback oscuro de perfil, entre luz y sombra" sizes="100vw" /></div>
+			</figure>
+			<div class="caja cita">
+				<blockquote class="media">El auto, como la fotografía, es pura espera: un objeto que solo cobra vida cuando le das luz.</blockquote>
+				<p><a href="/bitacora/primera-luz-autodromo/">Primera luz en el autódromo</a></p>
+			</div>
+			<div class="caja colgado">
+				<figure class="a"><div class="abre"><SmartImage src="/img/dia-muertos/DSC_0242.webp" alt="Charro con rostro de calavera, sombrero y moño rojo entre flores naranjas" sizes="(min-width: 900px) 34vw, 100vw" /></div><figcaption>Día de Muertos, 2024</figcaption></figure>
+				<figure class="b"><div class="abre"><SmartImage src="/img/autos/veracruz/mus6.webp" alt="Mustang clásico rojo con franjas blancas, de noche" sizes="(min-width: 900px) 58vw, 100vw" /></div><figcaption>Veracruz, 2024</figcaption></figure>
+				<figure class="c"><div class="abre"><SmartImage src="/img/caminata-2023/DSC_3114.webp" alt="Torero de rodillas con el capote rosa abierto" sizes="(min-width: 900px) 42vw, 100vw" /></div><figcaption>Caminata fotográfica, 2023</figcaption></figure>
+				<a class="flecha d" href="/fotografia/">Ver las seis series</a>
+			</div>
+		</section>
+
+		<section class="noche t-sala">
+			<div class="caja"><h2 class="grande">Encender la noche, mi disciplina.</h2></div>
+			<figure class="sangre prende">
+				<video data-solo muted loop playsinline preload="none" width="1600" height="900" poster="/img/mapping/amador-montes/secuencia-02.webp" aria-label="Sala inmersiva con proyecciones de color en los muros">
+					<source src="/video/mapping/amador-montes/secuencia-02.mp4" type="video/mp4" />
+				</video>
+				<button type="button" class="pausa" data-pausa>Pausar</button>
+			</figure>
+			<div class="caja obras">
+				<div>
+					<p class="media">Video mapping para la experiencia inmersiva de Amador Montes</p>
+					<p class="apagado">Museo de Arte de Tlaxcala, 2026</p>
+				</div>
+				<div>
+					<p class="media">En proceso: un proyecto individual para el MAT</p>
+					<p class="apagado">Animación cuadro por cuadro, luz y máscaras. Todavía no hay fecha.</p>
+					<a class="flecha" href="/bitacora/proyecto-individual-mat/">Ver cómo se arma</a>
+				</div>
+				<a class="flecha" href="/mapping/">Ver los proyectos de mapping</a>
+			</div>
+		</section>
+
+		<section class="seccion huehue">
+			<div class="caja rejilla">
+				<div class="cuerpo"><SmartImage src={H + 'huehue-v3.webp'} alt="Ilustración digital de un huehue de Tlaxcala con penacho, máscara, manto, guantes y botas" sizes="(min-width: 900px) 40vw, 80vw" /></div>
+				<div class="partes">
+					<h2 class="grande">Huehues, pieza por pieza</h2>
+					<p class="entrada columna">Máscaras, penachos y vestuario de los carnavales de Tlaxcala, dibujados en digital.</p>
+					<ul>{vestuario.map((v) => <li><SmartImage src={v.src} alt="" sizes="(min-width: 900px) 15vw, 40vw" /><span>{v.t}</span></li>)}</ul>
+					<a class="flecha" href="/ilustracion/">Ver la ilustración</a>
+				</div>
+			</div>
+		</section>
+
+		<section class="museos t-verde">
+			<div class="museo">
+				<div class="texto-museos">
+					<h2 class="grande">28 exposiciones, del otro lado del montaje</h2>
+					<p class="entrada">Estas no son muestras mías: son exposiciones en las que participé desde la producción, con montaje, curaduría y mantenimiento, en los museos de Tlaxcala desde 2022.</p>
+					<a class="flecha" href="/exposiciones/">Ver en qué museos</a>
+				</div>
+				<Lamina linea={M + '8a.webp'} color={M + '8.webp'} x={50} y={42} encuadre="50% 55%" prop="1 / 1" sizes="(min-width: 900px) 42vw, 100vw"
+					alt="Dibujo en línea sobre verde: un callejón empedrado con escaleras y un arco al fondo." />
+			</div>
+		</section>
+
+		<section class="seccion caja dos retrato">
+			<div class="abre"><SmartImage src="/img/retrato.webp" alt="Retrato en blanco y negro de José Alejandro Armenta en un parque" sizes="(min-width: 900px) 40vw, 100vw" /></div>
+			<div class="columna">
+				<p class="media">De pequeño empecé dibujando; siempre me gustó crear cosas con las manos. La fotografía llegó después, en la preparatoria, y desde entonces no he parado.</p>
+				<a class="flecha" href="/sobre-mi/">Conocer mi historia</a>
+			</div>
+		</section>
+	</main>
+</BaseLayout>
+
+<style>
+	.inicio { position: relative; overflow: hidden; }
+	.inicio h1 span { display: block; }
+	.nombre { padding: 6rem var(--margen) 1.75rem; position: relative; z-index: 2; pointer-events: none; }
+	.quien { padding-inline: var(--margen); max-width: 40rem; padding-bottom: 1.5rem; }
+	.inicio :global(.calle) { --prop-calle: 4 / 4.6; }
+	@media (min-width: 900px) {
+		.inicio { height: max(100svh, 40rem); max-height: 72rem; }
+		.nombre { padding-top: clamp(5.5rem, 11vh, 8rem); }
+		.inicio h1 span:nth-child(-n + 2) { display: inline; }
+		.inicio h1 .ap { position: relative; }
+		/* El dibujo entero, 4:3, apoyado abajo a la derecha */
+		.inicio :global(.calle) { position: absolute; right: 0; bottom: 0; width: min(74vw, calc((max(100svh, 40rem) - 6rem) * 4 / 3), 88rem); --prop-calle: 4 / 3; }
+		.quien { position: absolute; left: 0; bottom: 2.2rem; z-index: 2; width: min(27rem, 27vw); padding-right: 0; padding-bottom: 0; font-size: clamp(1rem, 1.25vw, 1.35rem); pointer-events: none; }
+	}
+	.sangre { width: 100%; position: relative; }
+	.sangre img, .sangre video { width: 100%; }
+	.abre-luz { display: grid; gap: 2rem; margin-bottom: clamp(3rem, 8vw, 7rem); }
+	.cita { padding-block: clamp(2.5rem, 6vw, 5rem); }
+	.cita blockquote { max-width: 34ch; margin-bottom: 1rem; }
+	.cita a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+	.colgado { display: grid; gap: 2.5rem; }
+	@media (min-width: 900px) {
+		.abre-luz { grid-template-columns: 4fr 7fr; align-items: end; }
+		.cita { padding-left: 34%; }
+		.colgado { grid-template-columns: repeat(12, 1fr); column-gap: clamp(1.5rem, 3vw, 3.5rem); }
+		.a { grid-column: 1 / 5; grid-row: 1 / 3; }
+		.b { grid-column: 5 / 13; }
+		.c { grid-column: 6 / 11; }
+		.d { grid-column: 1 / 5; }
+	}
+	.noche { padding-block: var(--aire); }
+	.noche .sangre { margin-block: clamp(2rem, 5vw, 4rem); }
+	.pausa { position: absolute; right: var(--margen); bottom: 1rem; min-height: 2.75rem; padding: 0.4rem 1.1rem; background: var(--sala); color: var(--luz); font-size: 0.9375rem; font-weight: 560; }
+	.obras { display: grid; gap: 2rem; }
+	.obras .media + p { margin-top: 0.5rem; max-width: 44ch; }
+	.rejilla { display: grid; gap: 2.5rem; }
+	.cuerpo img { width: 100%; max-height: 52rem; object-fit: contain; }
+	.partes { align-self: center; display: grid; gap: 1.5rem; }
+	.partes ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1rem; margin-block: 1rem; }
+	.partes li { display: grid; gap: 0.5rem; grid-template-rows: clamp(6rem, 10vw, 8.5rem) auto; }
+	.partes li img { width: 100%; height: 100%; object-fit: contain; }
+	.dos { display: grid; gap: 2rem; }
+	.texto-museos { padding: clamp(3.5rem, 8vw, 7rem) var(--margen) 1rem; display: grid; gap: 1.5rem; justify-items: start; align-content: center; }
+	.texto-museos p { max-width: 46ch; }
+	.retrato img { width: 100%; }
+	.retrato .columna { align-self: center; }
+	@media (min-width: 900px) {
+		.obras { grid-template-columns: 1fr 1fr; }
+		.rejilla { grid-template-columns: 5fr 7fr; }
+		.partes ul { grid-template-columns: repeat(5, 1fr); }
+		.museo { display: grid; grid-template-columns: 7fr 5fr; }
+		.dos { grid-template-columns: 7fr 5fr; column-gap: clamp(2rem, 6vw, 7rem); }
+		.retrato { grid-template-columns: 5fr 6fr; }
+	}
+</style>

@@ -1,0 +1,15 @@
+# Fin de línea: texto normalizado a LF en el repositorio
+* text=auto eol=lf
+
+# Binarios: sin normalización de fin de línea ni diff de texto
+*.webp  binary
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.gif   binary
+*.avif  binary
+*.ico   binary
+*.mp4   binary
+*.webm  binary
+*.woff2 binary
+*.pdf   binary

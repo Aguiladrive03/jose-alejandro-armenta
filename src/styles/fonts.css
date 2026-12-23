@@ -1,0 +1,9 @@
+/* Archivo variable (ancho 62–125 %, peso 100–900), servida desde /fonts */
+@font-face {
+	font-family: 'Archivo';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	font-stretch: 62% 125%;
+	src: url('/fonts/archivo-latin-variable.woff2') format('woff2-variations');
+}

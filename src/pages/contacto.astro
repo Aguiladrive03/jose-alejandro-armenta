@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Lamina from '../components/Lamina.astro';
+
+// ——— DATOS EDITABLES: pega aquí tus enlaces reales ———
+const KOFI_URL = 'https://ko-fi.com/jalejandroarmenta';
+const INSTAGRAM = 'https://www.instagram.com/jalejandro_armenta';
+const FACEBOOK = 'https://www.facebook.com/share/1DM1SkxvgJ/';
+const EMPRESA_WEB = 'https://genesysarts.com/'; // Genesis Arts = tu estudio de diseño web
+const FORM_ENDPOINT = 'https://formsubmit.co/armentaguila033@gmail.com'; // FormSubmit: envía consultas a tu correo
+const WHATSAPP_URL = 'https://wa.me/522411385627';
+const PRECIO_SESION = 'desde $1,500 MXN';
+const PRECIO_CONTENIDO = 'Paquetes desde $2,500 MXN';
+---
+<BaseLayout
+	title="Contacto | José Alejandro Armenta"
+	description="Escríbele a José Alejandro Armenta para sesiones de fotografía, instalaciones de video mapping, contenido visual, compra de obra o exposiciones."
+	active="contacto" tono="t-ambar" canonicalPath="/contacto/"
+>
+	<main id="contenido">
+		<header class="portada t-ambar">
+			<div class="rejilla">
+				<div class="texto">
+					<h1 class="enorme">Escríbeme</h1>
+					<p class="entrada">Cuéntame tu idea. Respondo en 24 a 48 horas.</p>
+					<p class="directo"><a class="boton" href={WHATSAPP_URL} target="_blank" rel="noopener">WhatsApp</a> <a class="flecha" href="#consulta">Usar el formulario</a></p>
+				</div>
+				<Lamina linea="/img/ilustracion/monstruos/7a.webp" color="/img/ilustracion/monstruos/7.webp" x={36} y={62} sizes="(min-width: 900px) 60vw, 100vw" prioridad
+					alt="Dibujo en línea sobre ámbar: un auto cruza una esquina con semáforo." />
+			</div>
+		</header>
+
+		<div class="caja seccion dos" id="consulta">
+			<form action={FORM_ENDPOINT} method="POST" data-form id="form-consulta">
+				<h2 class="grande">Cuéntame tu idea</h2>
+				<input type="hidden" name="_subject" value="Nueva consulta — ARM" />
+				<input type="hidden" name="_captcha" value="false" />
+				<input type="hidden" name="_template" value="table" />
+				<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+				<div><label for="motivo">Motivo</label>
+					<select id="motivo" name="motivo" required>
+								<option value="" disabled selected>Elige una opción</option>
+								<option value="comision">Sesiones y encargos fotográficos</option>
+								<option value="mapping">Instalación de video mapping</option>
+								<option value="contenido">Contenido visual para marcas</option>
+								<option value="compra">Compra de obra o licencias</option>
+								<option value="exposicion">Exposición / curaduría / montaje</option>
+								<option value="prensa">Prensa y medios</option>
+								<option value="web">Diseño web (Genesis Arts)</option>
+								<option value="other">Otra consulta</option>
+					</select></div>
+				<div><label for="name">Nombre o institución</label><input id="name" name="name" required type="text" autocomplete="name" /></div>
+				<div><label for="email">Correo electrónico</label><input id="email" name="email" placeholder="tu@correo.com" required type="email" autocomplete="email" /></div>
+				<div><label for="message">Tu idea</label><textarea id="message" name="message" placeholder="Proyecto, fechas, lugar y lo que imaginas" required rows="6"></textarea></div>
+				<button class="boton" type="submit" data-submit><span data-submit-label>Enviar mensaje</span></button>
+				<p data-form-status role="status" aria-live="polite"></p>
+			</form>
+			<div class="datos">
+				<p class="media"><a href="tel:+522411385627">+52 241 138 5627</a></p>
+				<p class="media"><a href="mailto:armentaguila033@gmail.com">armentaguila033<wbr />@gmail.com</a></p>
+				<p>Tlaxcala, Tlaxcala, México</p>
+				<p class="enlaces"><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a><a href={FACEBOOK} target="_blank" rel="noopener">Facebook</a><a href="/cv/">CV completo</a><a href={EMPRESA_WEB} target="_blank" rel="noopener">Genesis Arts, diseño web</a></p>
+			</div>
+		</div>
+
+		<section class="caja servicios">
+			<h2 class="grande">En qué podemos trabajar</h2>
+			<ul>
+				<li><h3 class="media">Sesiones y encargos</h3><div><p>Fotografía documental, retratos, autos y proyectos visuales. Sesiones {PRECIO_SESION}.</p><a class="flecha" href="/contacto/?solicitud=comision#consulta">Pedir una sesión</a></div></li>
+				<li><h3 class="media">Instalación de mapping</h3><div><p>Proyección sobre objetos, fachadas y espacios. Cotización según superficie y duración.</p><a class="flecha" href="/contacto/?solicitud=mapping#consulta">Pedir una instalación</a></div></li>
+				<li><h3 class="media">Contenido visual</h3><div><p>Fotografía y diseño de contenido para marcas, redes y publicidad con estilo propio. {PRECIO_CONTENIDO}.</p><a class="flecha" href="/contacto/?solicitud=contenido#consulta">Pedir una propuesta</a></div></li>
+				<li><h3 class="media">Apoya mi trabajo</h3><div><p>Si algo de lo que hago te gustó, puedes invitarme un café. Todo apoyo ayuda a seguir creando.</p><a class="flecha" href={KOFI_URL} target="_blank" rel="noopener">Invitarme un café</a></div></li>
+			</ul>
+		</section>
+
+		<section class="caja seccion">
+			<h2 class="grande">Preguntas frecuentes</h2>
+			<div class="faq">
+				<details><summary class="media">¿Viajas fuera de Tlaxcala?</summary><p class="columna">Sí. Trabajo en todo México; los traslados se cotizan aparte según la distancia del proyecto.</p></details>
+				<details><summary class="media">¿Cuánto tarda un montaje de mapping?</summary><p class="columna">De una tarde en objetos pequeños a varios días en fachadas: depende de la superficie y del contenido que se proyecte.</p></details>
+				<details><summary class="media">¿Qué incluye una sesión fotográfica?</summary><p class="columna">La sesión acordada, la selección y la edición profesional de las imágenes. El número de fotos finales lo definimos juntos según el paquete.</p></details>
+				<details><summary class="media">¿Puedo comprar o imprimir alguna foto del sitio?</summary><p class="columna">Sí. Cualquier imagen puede imprimirse en alta calidad o licenciarse para tu proyecto. Escríbeme con el nombre de la foto y te doy precio.</p></details>
+			</div>
+		</section>
+	</main>
+</BaseLayout>
+<style>
+	.directo { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; margin-top: 1.75rem; }
+	.dos { display: grid; gap: 3.5rem; scroll-margin-top: 0; }
+	form { display: grid; gap: 1.5rem; }
+	form h2 { margin-bottom: 0.75rem; }
+	label { display: block; margin-bottom: 0.4rem; font-weight: 560; }
+	input, select, textarea { width: 100%; min-height: 3.25rem; padding: 0.75rem 1rem; background: #fff; border: 2px solid var(--tinta); border-radius: 0; }
+	textarea { resize: vertical; }
+	::placeholder { color: var(--texto-2); opacity: 1; }
+	form .boton { justify-self: start; }
+	.datos { display: grid; gap: 1rem; align-content: start; }
+	.datos a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+	.enlaces { display: grid; justify-items: start; }
+	.servicios ul { margin-top: 2.5rem; border-top: 1px solid var(--filo); }
+	.servicios li { display: grid; gap: 0.75rem; padding-block: 1.75rem; border-bottom: 1px solid var(--filo); }
+	.servicios p { max-width: 48ch; }
+	.faq { margin-top: 2rem; border-top: 1px solid var(--filo); }
+	.faq details { border-bottom: 1px solid var(--filo); }
+	.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 4rem; padding-block: 0.75rem; cursor: pointer; }
+	.faq summary::after { content: '+'; font-size: 1.7rem; font-weight: 400; }
+	.faq details[open] summary::after { content: '−'; }
+	.faq p { padding-bottom: 1.5rem; }
+	@media (min-width: 900px) {
+		.dos { grid-template-columns: 7fr 4fr; column-gap: clamp(3rem, 9vw, 10rem); }
+		.datos { padding-top: 6rem; }
+		.servicios li { grid-template-columns: 5fr 7fr; align-items: baseline; }
+	}
+</style>
+<script>
+	const SOLICITUD_A_MOTIVO: Record<string, string> = {
+		compra: 'compra',
+		comision: 'comision',
+		exposicion: 'exposicion',
+		prensa: 'prensa',
+		mapping: 'mapping',
+		contenido: 'contenido',
+		web: 'web',
+		sesion: 'comision',
+		adquisicion: 'compra',
+		curaduria: 'exposicion',
+	};
+
+	const WA_PHONE = '522411385627';
+	const MAIL = 'armentaguila033@gmail.com';
+
+	/* Envío con límite de tiempo: si el proveedor no responde, no dejamos al
+	   visitante esperando ni perdemos su mensaje. */
+	async function postForm(form: HTMLFormElement, ms = 8000) {
+		const ctrl = new AbortController();
+		const timer = setTimeout(() => ctrl.abort(), ms);
+		try {
+			return await fetch(form.action, {
+				method: 'POST',
+				body: new FormData(form),
+				headers: { Accept: 'application/json' },
+				signal: ctrl.signal,
+			});
+		} finally {
+			clearTimeout(timer);
+		}
+	}
+
+	/* Si el envío automático falla, el mensaje se puede mandar por WhatsApp o correo. */
+	function mensajeDe(form: HTMLFormElement) {
+		const d = new FormData(form);
+		const nombre = String(d.get('name') ?? '').trim() || '(sin nombre)';
+		return [
+			`Hola ARM, soy ${nombre}.`,
+			`Motivo: ${String(d.get('motivo') ?? 'consulta')}`,
+			`Correo: ${String(d.get('email') ?? '')}`,
+			'',
+			String(d.get('message') ?? ''),
+		].join('\n');
+	}
+
+	function mostrarAlternativas(statusEl: HTMLElement | null, form: HTMLFormElement) {
+		if (!statusEl) return;
+		const texto = mensajeDe(form);
+		statusEl.textContent = 'El envío automático no respondió. Puedes mandarlo directo: ';
+		const wa = document.createElement('a');
+		wa.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(texto)}`;
+		wa.target = '_blank';
+		wa.rel = 'noopener';
+		wa.textContent = 'WhatsApp';
+		const sep = document.createTextNode(' o ');
+		const mail = document.createElement('a');
+		mail.href = `mailto:${MAIL}?subject=${encodeURIComponent('Consulta desde el sitio')}&body=${encodeURIComponent(texto)}`;
+		mail.textContent = 'correo';
+		statusEl.append(wa, sep, mail);
+	}
+
+	function prefillMotivo() {
+		const solicitud = new URLSearchParams(window.location.search).get('solicitud');
+		if (!solicitud) return;
+		const val = SOLICITUD_A_MOTIVO[solicitud];
+		const select = document.querySelector<HTMLSelectElement>('[data-form] select[name="motivo"]');
+		if (select && val) select.value = val;
+		/* Limpia la URL sin recargar */
+		history.replaceState(null, '', window.location.pathname);
+	}
+
+	async function enviarConsulta(form: HTMLFormElement) {
+		if (!form.checkValidity()) {
+			form.reportValidity();
+			return;
+		}
+		const submitBtn = form.querySelector<HTMLButtonElement>('[data-submit]');
+		const labelEl = form.querySelector<HTMLElement>('[data-submit-label]');
+		const statusEl = form.querySelector<HTMLElement>('[data-form-status]');
+		if (submitBtn) submitBtn.disabled = true;
+		if (labelEl) labelEl.textContent = 'Enviando…';
+		if (statusEl) statusEl.textContent = '';
+		try {
+			const r = await postForm(form);
+			if (!r.ok) throw new Error('Bad response');
+			if (labelEl) labelEl.textContent = 'Enviado';
+			if (statusEl) {
+				statusEl.textContent = '¡Gracias! Tu mensaje llegó a mi correo. Te respondo pronto.';
+			}
+			form.reset();
+			form.querySelector<HTMLElement>('select')?.blur();
+		} catch {
+			if (labelEl) labelEl.textContent = 'Enviar mensaje';
+			mostrarAlternativas(statusEl, form);
+		} finally {
+			if (submitBtn) setTimeout(() => (submitBtn.disabled = false), 2000);
+		}
+	}
+
+	document.addEventListener('submit', (ev) => {
+		const form = (ev.target as HTMLElement).closest?.<HTMLFormElement>('[data-form]');
+		if (!form) return;
+		ev.preventDefault();
+		void enviarConsulta(form);
+	});
+
+	prefillMotivo();
+</script>
+

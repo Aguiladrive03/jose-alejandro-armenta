@@ -1,0 +1,25 @@
+Options -Indexes
+
+# Carpetas internas del panel: respaldos y registros de seguridad.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^\.backups(/|$) - [F,L]
+  RewriteRule ^\.security(/|$) - [F,L]
+</IfModule>
+
+<FilesMatch "(^\.|\.(tmp|bak|log)$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Los JSON de contenido sí deben servirse (el sitio los consulta en vivo),
+# pero sin caché agresiva para que el panel se refleje al instante.
+<IfModule mod_headers.c>
+  <FilesMatch "\.json$">
+    Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>

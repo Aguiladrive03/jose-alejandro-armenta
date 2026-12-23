@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Lamina from '../components/Lamina.astro';
+const M = '/img/ilustracion/monstruos/';
+---
+<BaseLayout title="Página no encontrada | José Alejandro Armenta" description="La página que buscas no existe o fue movida." active="inicio" tono="t-tranvia" noindex canonicalPath="/404">
+	<main id="contenido">
+		<header class="portada t-tranvia">
+			<div class="rejilla">
+				<div class="texto">
+					<h1 class="enorme">Aquí no hay luz</h1>
+					<p class="entrada">Esta página no existe. La dirección pudo cambiar o el enlace vino mal escrito.</p>
+					<p class="ir"><a class="boton" href="/">Volver al inicio</a> <a class="flecha" href="/fotografia/">Ver las fotos</a></p>
+				</div>
+				<Lamina linea={M + '6-a.webp'} color={M + '6.webp'} x={72} y={45} encuadre="70% 50%" sizes="(min-width: 900px) 60vw, 100vw" prioridad alt="Dibujo en línea de una avenida con paso elevado, vista desde un auto." />
+			</div>
+		</header>
+	</main>
+</BaseLayout>
+<style>.ir { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; margin-top: 1.75rem; }</style>

@@ -1,0 +1,62 @@
+---
+import fs from 'node:fs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Lamina from '../components/Lamina.astro';
+import manifest from '../data/image-manifest.json';
+import { recintos } from '../lib/render';
+const datos = JSON.parse(fs.readFileSync('public/data/exposiciones.json', 'utf8'));
+const total = datos.venues.reduce((n, v) => n + v.exhibitions.filter((e) => e.status !== 'draft').length, 0);
+const M = '/img/ilustracion/monstruos/';
+---
+<BaseLayout
+	title="Museos y exposiciones | José Alejandro Armenta"
+	description="Participaciones de José Alejandro Armenta en montaje, curaduría y mantenimiento de exposiciones en museos de Tlaxcala desde 2022."
+	active="exposiciones" tono="t-verde" canonicalPath="/exposiciones/"
+>
+	<main id="contenido">
+		<header class="portada t-verde">
+			<div class="rejilla">
+				<div class="texto">
+					<h1 class="enorme">Museos</h1>
+					<p class="entrada">Estas no son muestras mías: son <span id="total">{total}</span> exposiciones en las que participé desde la producción, con montaje, curaduría y mantenimiento, desde 2022.</p>
+				</div>
+				<Lamina linea={M + '8a.webp'} color={M + '8.webp'} x={50} y={42} encuadre="50% 55%" prop="1 / 1" sizes="(min-width: 900px) 60vw, 100vw" prioridad
+					alt="Dibujo en línea sobre verde: un callejón empedrado con escaleras y un arco al fondo." />
+			</div>
+		</header>
+		<div class="caja" id="recintos" set:html={recintos(datos.venues, datos.fotos, manifest)} />
+		<script type="application/json" id="datos-expos" set:html={JSON.stringify(datos).replace(/</g, '\\u003c')} />
+	</main>
+</BaseLayout>
+<script>
+	import { recintos, type Recinto } from '../lib/render';
+	const antes = document.getElementById('datos-expos')!.textContent!;
+	fetch('/data/exposiciones.json', { cache: 'no-store' })
+		.then((r) => (r.ok ? r.json() : null))
+		.then((d) => {
+			if (!Array.isArray(d?.venues) || !d.fotos || JSON.stringify(d) === JSON.stringify(JSON.parse(antes))) return;
+			document.getElementById('recintos')!.innerHTML = recintos(d.venues, d.fotos);
+			document.getElementById('total')!.textContent = String(d.venues.reduce((n: number, v: Recinto) => n + (v.exhibitions ?? []).filter((e) => e.status !== 'draft').length, 0));
+		})
+		.catch(() => {});
+</script>
+<style is:global>
+	.recinto { padding-block: clamp(3rem, 7vw, 6rem); }
+	.recinto > header { margin-bottom: 1.5rem; display: grid; gap: 0.75rem; }
+	.expo { border-top: 1px solid var(--filo); }
+	.expo:last-child { border-bottom: 1px solid var(--filo); }
+	.expo summary { display: grid; grid-template-columns: clamp(4.5rem, 26vw, 6.5rem) minmax(0, 1fr) 1.5rem; gap: 1.1rem; align-items: center; padding-block: 0.9rem; cursor: pointer; }
+	.expo summary::after { content: '+'; font-size: 1.7rem; line-height: 1; text-align: right; }
+	.expo[open] summary::after { content: '−'; }
+	.expo .mini { height: 6.5rem; display: block; }
+	.expo .mini img { width: 100%; height: 100%; object-fit: contain; object-position: left; }
+	.expo .que { display: grid; gap: 0.3rem; }
+	.expo .media { overflow-wrap: break-word; font-size: clamp(1.1rem, 1.7vw, 1.6rem); }
+	.expo summary:hover .media { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+	.expo .dentro { padding-bottom: 2.25rem; display: grid; gap: 1rem; }
+	.expo .muro { --alto: clamp(7rem, 15vw, 15rem); }
+	@media (min-width: 900px) {
+		.expo summary { grid-template-columns: 11rem 1fr 2rem; gap: 2rem; }
+		.expo .dentro { padding-left: 13rem; }
+	}
+</style>

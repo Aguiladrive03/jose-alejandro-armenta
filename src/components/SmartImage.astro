@@ -1,0 +1,90 @@
+---
+/**
+ * Imagen del archivo público con srcset real y dimensiones intrínsecas.
+ *
+ * Usa src/data/image-manifest.json (generado por scripts/optimize-images.mjs)
+ * para conocer el ancho/alto real de cada master y las variantes ligeras
+ * disponibles en /img/light/480 y /img/light/960.
+ *
+ * - Emite width/height → evita CLS.
+ * - Emite srcset/sizes → el navegador descarga la variante adecuada.
+ * - `defer` deja la URL en data-src/data-srcset para hidratar al abrir un panel.
+ */
+import manifest from '../data/image-manifest.json';
+
+type Entry = { w: number; h: number; v: number[] };
+
+interface Props {
+	src: string;
+	alt: string;
+	sizes?: string;
+	class?: string;
+	loading?: 'lazy' | 'eager';
+	decoding?: 'async' | 'sync' | 'auto';
+	fetchpriority?: 'high' | 'low' | 'auto';
+	width?: number;
+	height?: number;
+	draggable?: boolean;
+	defer?: boolean;
+	/** Limita las variantes usadas (p. ej. [480] para miniaturas). */
+	widths?: number[];
+}
+
+const {
+	src,
+	alt,
+	sizes = '(min-width: 1024px) 50vw, 100vw',
+	class: className,
+	loading = 'lazy',
+	decoding = 'async',
+	fetchpriority,
+	width,
+	height,
+	draggable,
+	defer = false,
+	widths,
+} = Astro.props;
+
+const clean = src
+	.split('?')[0]
+	.replace(/^\/img\/light\/\d+\//, '/img/')
+	.replace(/^\/img\/light\//, '/img/');
+
+const meta = (manifest as Record<string, Entry>)[clean];
+const available = (meta?.v ?? []).filter((w) => !widths || widths.includes(w));
+const lightUrl = (w: number) => clean.replace(/^\/img\//, `/img/light/${w}/`);
+const srcset = meta
+	? [...available.map((w) => `${lightUrl(w)} ${w}w`), `${clean} ${meta.w}w`].join(', ')
+	: undefined;
+
+const finalWidth = width ?? meta?.w;
+const finalHeight = height ?? meta?.h;
+---
+
+{defer ? (
+	<img
+		data-src={clean}
+		data-srcset={srcset}
+		data-sizes={srcset ? sizes : undefined}
+		alt={alt}
+		width={finalWidth}
+		height={finalHeight}
+		class={className}
+		decoding={decoding}
+		draggable={draggable}
+	/>
+) : (
+	<img
+		src={clean}
+		srcset={srcset}
+		sizes={srcset ? sizes : undefined}
+		alt={alt}
+		width={finalWidth}
+		height={finalHeight}
+		class={className}
+		loading={loading}
+		decoding={decoding}
+		fetchpriority={fetchpriority}
+		draggable={draggable}
+	/>
+)}

@@ -1,0 +1,67 @@
+---
+import fs from 'node:fs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import manifest from '../data/image-manifest.json';
+import { proyectos } from '../lib/render';
+const datos = JSON.parse(fs.readFileSync("public/data/mapping.json", "utf8"));
+---
+<BaseLayout
+	title="Video mapping | José Alejandro Armenta"
+	description="Video mapping de José Alejandro Armenta en fachadas y salas de museo de Tlaxcala, con registro en foto y video."
+	active="mapping" tono="t-sala" canonicalPath="/mapping/"
+>
+	<main id="contenido" class="t-sala">
+		<header class="oscuro">
+			<video data-solo muted loop playsinline preload="metadata" poster="/img/mapping/museo-memoria-juego-pelota/secuencia-01.webp" width="1600" height="900" aria-label="Proyección sobre los muros de un patio, Museo de la Memoria">
+				<source src="/video/mapping/museo-memoria-juego-pelota/secuencia-01.mp4" type="video/mp4" />
+			</video>
+			<button type="button" class="pausa" data-pausa>Pausar</button>
+		</header>
+		<div class="caja titulo">
+			<h1 class="enorme">Mapping</h1>
+			<p class="entrada columna">La luz se vuelve pintura sobre la arquitectura. Cada proyección es una imagen que también quiere decir algo.</p>
+		</div>
+		<div class="caja" id="proyectos" set:html={proyectos(datos.proyectos, datos.cinta, manifest)} />
+		<script type="application/json" id="datos-mapping" set:html={JSON.stringify(datos).replace(/</g, '\\u003c')} />
+		<section class="caja seccion bocho">
+			<h2 class="grande">El interior de un bocho en cuatro paredes</h2>
+			<div class="columna">
+				<p>Una de las cosas de las que más orgulloso estoy es trabajar en la exposición de Cholombianos: reacondicionamos una sala completa para video mapping, adaptándola desde cero hasta proyectar el interior de un bocho en sus cuatro paredes.</p>
+				<a class="boton" href="/contacto/?solicitud=mapping">Proponer un mapping</a>
+			</div>
+		</section>
+	</main>
+</BaseLayout>
+<script>
+	import { proyectos } from '../lib/render';
+	const antes = document.getElementById('datos-mapping')!.textContent!;
+	fetch('/data/mapping.json', { cache: 'no-store' })
+		.then((r) => (r.ok ? r.json() : null))
+		.then((d) => {
+			if (!Array.isArray(d?.proyectos) || JSON.stringify(d) === JSON.stringify(JSON.parse(antes))) return;
+			document.getElementById('proyectos')!.innerHTML = proyectos(d.proyectos, d.cinta);
+		})
+		.catch(() => {});
+</script>
+<style is:global>
+	.oscuro { position: relative; }
+	.oscuro video { width: 100%; height: min(86svh, 56.25vw); min-height: 24rem; object-fit: cover; }
+	.oscuro .pausa { position: absolute; right: var(--margen); bottom: 1rem; min-height: 2.75rem; padding: 0.4rem 1.1rem; background: var(--sala); color: var(--luz); font-size: 0.9375rem; font-weight: 560; }
+	.titulo { padding-block: clamp(2rem, 5vw, 4rem); display: grid; gap: 1.5rem; }
+	.proyecto { padding-block: clamp(3rem, 7vw, 6rem); }
+	.proyecto > header { display: grid; gap: 1rem; margin-bottom: 2rem; }
+	.proyecto > header p + p { margin-top: 0.5rem; }
+	.videos { display: flex; flex-wrap: wrap; gap: clamp(0.4rem, 0.9vw, 0.9rem); margin-bottom: clamp(0.4rem, 0.9vw, 0.9rem); }
+	.videos video { flex: 1 1 22rem; min-width: 0; width: 100%; max-height: 80svh; background: #000; aspect-ratio: 16 / 9; object-fit: contain; }
+	#mujeres-artistas-2023 .muro > * { flex-basis: 100%; }
+	.bocho { display: grid; gap: 2rem; }
+	@media (min-width: 900px) {
+		.titulo, .proyecto > header, .bocho { grid-template-columns: 7fr 5fr; column-gap: clamp(2rem, 6vw, 7rem); align-items: end; }
+	}
+	@media (max-width: 899px) {
+		/* Las tiras de fachada (6:1) se recorren con el dedo en vez de verse diminutas */
+		#mujeres-artistas-2023 .muro { flex-direction: column; flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--margen) * -1); padding-inline: var(--margen); }
+		#mujeres-artistas-2023 .pieza { flex: none; width: 58rem; }
+		#mujeres-artistas-2023 .muro::after { display: none; }
+	}
+</style>

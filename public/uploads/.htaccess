@@ -1,0 +1,17 @@
+Options -Indexes
+
+# Uploads del panel: solo imágenes servidas como archivos estáticos.
+# Nunca se ejecuta nada de lo que se suba aquí.
+<FilesMatch "\.(php|phtml|phar|pl|py|cgi|sh|asp|aspx|jsp)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Sin caché larga para archivos recién subidos (el nombre ya incluye fecha).
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=604800"
+</IfModule>

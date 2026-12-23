@@ -1,0 +1,18 @@
+---
+/** Fotos completas (sin recorte) a línea. Al tocar una se abre en el visor. */
+import manifest from '../data/image-manifest.json';
+import SmartImage from './SmartImage.astro';
+interface Props { fotos: { src: string; alt: string; nombre?: string }[]; pie: string; principal?: boolean }
+const { fotos, pie, principal = false } = Astro.props;
+const p = (src: string) => {
+	const m = (manifest as Record<string, { w: number; h: number }>)[src];
+	return m ? (m.w / m.h).toFixed(3) : '1.5';
+};
+---
+<div class="muro">
+	{fotos.map((f, i) => (
+		<button type="button" class:list={['pieza', principal && i === 0 && 'principal']} style={`--p:${p(f.src)}`} data-visor={f.src} data-pie={f.nombre ? `${f.nombre}. ${pie}` : pie}>
+			<SmartImage src={f.src} alt={f.alt} sizes={principal && i === 0 ? '100vw' : '(min-width: 900px) 34vw, 60vw'} />
+		</button>
+	))}
+</div>

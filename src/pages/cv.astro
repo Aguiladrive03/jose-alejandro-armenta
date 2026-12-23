@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const EXPOS: { recinto: string; items: { t: string; f: string }[] }[] = [
+	{
+		recinto: 'Museo de Arte de Tlaxcala (MAT)',
+		items: [
+			{ t: 'Federico Silva, lucha y fraternidad. El triunfo de la rebeldía', f: 'MAY—AGO 2023' },
+			{ t: 'Sembrador de Nubes — Desiderio Hernández Xochitiotzin · video mapping en fachada', f: 'OCT 2023—ENE 2024' },
+			{ t: 'Fuera de Lugar — Rodrigo Ímaz', f: 'ENE—MAR 2024' },
+			{ t: 'Pensar es Ahora Vol. 2', f: 'MAR 2024' },
+			{ t: 'Ojos con los que sueña el color — Antonio Delmar', f: 'JUL—SEP 2024' },
+			{ t: 'Sinfonía de Color — Taller Nacional de Tapiz, ENPEG “La Esmeralda”', f: 'AGO—DIC 2024 · MAR 2025' },
+			{ t: 'Conoides — Jesús Mayagoitia', f: 'MAR 2025' },
+			{ t: 'Tesauro: seis términos de la pintura del siglo XX — Colección BBVA', f: 'ABR—JUN 2025' },
+			{ t: 'Sensacional de Diseño Mexicano', f: 'JUL—SEP 2025' },
+			{ t: 'El tiempo no es nada, el presente lo es todo. Tlaxcala 500 años', f: 'OCT 2025—ENE 2026' },
+			{ t: 'Cholombianos', f: 'FEB—ABR 2026' },
+			{ t: 'Crear Imparable', f: 'MAR—MAY 2026' },
+			{ t: 'Amador Montes: Dibujos, Gráfica, Escultura, Pintura y Experiencia Inmersiva', f: 'AGO—NOV 2026' },
+		],
+	},
+	{
+		recinto: 'Museo de la Memoria',
+		items: [
+			{ t: 'Pintar el Lienzo de Tlaxcala', f: 'DIC 2022—MAR 2023' },
+			{ t: 'México en una Imagen', f: 'ENE 2024 · ENE 2025' },
+			{ t: 'Cruce de Saberes: Talavera de San Pablo del Monte', f: 'FEB—ABR 2025' },
+			{ t: 'Ciudad y Memoria', f: 'OCT 2025' },
+		],
+	},
+	{
+		recinto: 'Pinacoteca del Estado',
+		items: [
+			{ t: 'Arte y Resistencia — Colectivo de Fernando Llanos', f: 'MAR—ABR 2023' },
+			{ t: 'Cada quien con su Toledo', f: 'JUN—AGO 2023' },
+			{ t: 'Universo Interior — Nahum B. Zenil', f: 'NOV 2023—MAR 2024' },
+			{ t: 'El Origen del Mal — Valerio Gámez', f: 'JUN 2024' },
+			{ t: 'Caldo Tlalpeño — Colectivo Hojarasca', f: 'NOV 2024—ENE 2025' },
+			{ t: 'Romper el Agua: Artistas en Atltzayanca', f: 'MAR—JUL 2025' },
+			{ t: 'Del barrio, lógicas maricas', f: 'JUL—SEP 2025' },
+			{ t: 'Retrospectiva 1966–2026: Teódulo Rómulo, 60 aniversario · MAT y Pinacoteca', f: 'ABR—JUL 2026' },
+		],
+	},
+	{
+		recinto: 'Casa Tlaxcala (Ciudad de México)',
+		items: [
+			{ t: 'Hermenegildo Sosa', f: '2023—2024' },
+			{ t: 'La Ciudad de Tlaxcala en Imágenes', f: 'ENE—FEB 2025' },
+			{ t: 'Talavera, cruce de saberes', f: 'ABR 2025' },
+		],
+	},
+];
+
+const TOTAL_EXPOS = EXPOS.reduce((acc, g) => acc + g.items.length, 0);
+
+const EXPERIENCIA = [
+	{
+		lugar: 'Museo de la Memoria del Estado de Tlaxcala',
+		fecha: 'sep 2022 — mar 2023',
+		puntos: [
+			'Multimedia: fotografía 360°, video y fotografía documental.',
+			'Curso de fotografía infantil en colaboración con Lo Hecho en México A.C. y Nikon.',
+			'Montaje de exposiciones temporales y eventos: Día Naranja (Instituto Estatal de la Mujer), Noches de la Memoria, SEDIF, 6to Coloquio en Artes Visuales, "Pintar el lienzo de Tlaxcala".',
+			'Escenografía y escultura para Día de Muertos; atención al público y coordinación con dirección.',
+		],
+	},
+	{
+		lugar: 'Palacio de Cultura, La Colmena (Tlaxcala)',
+		fecha: 'jun 2021 — nov 2022',
+		puntos: [
+			'Logística del proyecto Inmensidad: recorrido en realidad aumentada.',
+			'Ilustraciones y desarrollo web para el proyecto Huehuepedia.',
+			'Bazar de Economías Creativas (2ª edición): expo-venta y presentaciones artísticas.',
+		],
+	},
+	{
+		lugar: '5to Coloquio Nacional y 3er Internacional de Investigación en Artes Visuales',
+		fecha: 'ago 2022 — nov 2022',
+		puntos: [
+			'Identidad gráfica del coloquio: logotipo, flyers y animaciones de transición.',
+			'Mamparas, montaje audiovisual y transmisión en vivo a redes sociales.',
+		],
+	},
+	{
+		lugar: 'La Pincelada del Maestro Desiderio Hernández Xochitiotzin (Pinacoteca del Estado)',
+		fecha: 'sep 2021 — nov 2021',
+		puntos: [
+			'Plataforma virtual para difusión de la vida y obra del artista tlaxcalteca.',
+			'Animaciones para propuesta de realidad aumentada sobre obras de Desiderio.',
+			'Retoque y reestructuración digital de obra seleccionada.',
+		],
+	},
+	{
+		lugar: 'Galería Virtual "Expresarte"',
+		fecha: 'jun 2020 — dic 2020',
+		puntos: [
+			'Desarrollo y maquetación de página web para expo-venta de material artístico.',
+		],
+	},
+	{
+		lugar: 'Arte para Todos — mural comunitario, Apetatitlán',
+		fecha: 'ene 2020 — may 2020',
+		puntos: [
+			'Recopilación logística del mural y documentación de máscaras de huehues con el artesano Pedro Reyes.',
+		],
+	},
+	{
+		lugar: 'Anhelo, Asilo Niñas de Ocotlán',
+		fecha: 'mar 2019 — jun 2019',
+		puntos: [
+			'Actividades didácticas, retrato hiperrealista y animación stop-motion (guion, personajes, cuadro por cuadro).',
+		],
+	},
+	{
+		lugar: 'Mi Historia a Través del Lápiz — talavera de San Pablo del Monte',
+		fecha: 'oct 2018 — ene 2019',
+		puntos: [
+			'Bocetaje, bodegón a lápiz y registro fotográfico sobre la talavera y sus orígenes.',
+		],
+	},
+];
+---
+<BaseLayout
+	title="CV | José Alejandro Armenta Águila"
+	description="CV de José Alejandro Armenta Águila: artista visual y fotógrafo mexicano. Fotografía, arte digital, video mapping y producción museográfica desde 2018. Versión imprimible."
+	active="sobre-mi" canonicalPath="/cv/"
+>
+	<main id="contenido" class="caja cv">
+		<header>
+			<h1 class="grande">José Alejandro Armenta Águila</h1>
+			<p class="entrada">Artista visual, fotógrafo y video mapping</p>
+			<p class="no-print acciones">
+				<button type="button" class="boton" id="imprimir">Guardar como PDF</button>
+				<a class="flecha" href="/brief-curriculum.pdf" download>Descargar brief curricular</a>
+			</p>
+		</header>
+		<div class="hoja">
+			<aside>
+				<section><h2 class="media">Datos</h2>
+					<p>Nacimiento: Ciudad de México, 2000</p>
+					<p>Ciudad: San Lucas Tecopilco, Tlaxcala, México</p>
+					<p>Disponibilidad: incorporación inmediata</p>
+				</section>
+				<section><h2 class="media">Contacto</h2>
+					<p><a href="tel:+522411385627">+52 241 138 5627</a></p>
+					<p><a href="mailto:armentaguila033@gmail.com">armentaguila033@gmail.com</a></p>
+					<p><a href="/">jose-alejandro-armenta-aguila.genesysarts.com</a></p>
+					<p><a href="https://www.instagram.com/jalejandro_armenta">Instagram</a>, <a href="https://www.linkedin.com/in/j-alejandro-armenta-267279297">LinkedIn</a>, <a href="https://www.facebook.com/share/1DM1SkxvgJ/">Facebook</a></p>
+				</section>
+				<section><h2 class="media">Formación</h2>
+					<p>Universidad Autónoma de Tlaxcala, Facultad de Diseño, Arte y Arquitectura (egresado)</p>
+					<p>Educación media superior: Cecyte, Plantel 25 Tecopilco (certificado)</p>
+					<p>Práctica adicional autodidacta y cursos de especialización</p>
+				</section>
+				<section><h2 class="media">Habilidades técnicas</h2>
+					<p>Fotografía: composición, luz y barrido de movimiento</p>
+					<p>Edición y postproducción digital</p>
+					<p>Video mapping y proyección sobre arquitectura</p>
+					<p>Diseño gráfico e identidad visual</p>
+					<p>Desarrollo de sitios web</p>
+				</section>
+				<section><h2 class="media">Idiomas</h2>
+					<p>Español, nativo</p><p>Inglés, 70 %</p><p>Francés, 20 %</p>
+				</section>
+				<section><h2 class="media">Cursos</h2>
+					<p>Video mapping "D@D@", 21 h, constancia de acreditación. Archivo Histórico de Tlaxcala / Museo de la Memoria, oct 2022</p>
+					<p>Programación y arte</p><p>Creación de redes sociales</p><p>Mantenimiento a equipo de cómputo</p>
+				</section>
+			</aside>
+			<div>
+				<section><h2 class="media">Perfil</h2>
+					<p>Artista visual y fotógrafo mexicano, egresado de la Facultad de Diseño, Arte y Arquitectura de la UAT. Trabajo entre la fotografía del automóvil, el arte digital y la tecnología: pistas, carretera, naturaleza y vida cotidiana. Desde 2018 sumo experiencia en proyectos culturales (museografía, montaje, ilustración, animación y web) y desde 2022 en video mapping, con adaptaciones totales de sala como la de Cholombianos en el Museo de Arte de Tlaxcala (MAT).</p>
+				</section>
+				<section><h2 class="media">Experiencia y proyectos</h2>
+					{EXPERIENCIA.map((e) => <article><h3>{e.lugar}</h3><p class="apagado">{e.fecha}</p><ul>{e.puntos.map((p) => <li>{p}</li>)}</ul></article>)}
+					<article><h3>Genesis Arts Studio</h3><p class="apagado">Cofundador</p><ul><li>Diseño, sitios web y contenido para marcas y artistas.</li></ul></article>
+				</section>
+				<section><h2 class="media">Participaciones museográficas</h2>
+					<p>{TOTAL_EXPOS} participaciones en montaje, curaduría y mantenimiento entre 2022 y 2026.</p>
+					{EXPOS.map((g) => <article><h3>{g.recinto}</h3><ul class="expos">{g.items.map((it) => <li><span>{it.t.replace(/ [—·] /g, '. ').replace('. video', '. Video')}</span><span class="apagado">{it.f.toLowerCase().replaceAll('—', ' a ').replaceAll(' · ', ', ')}</span></li>)}</ul></article>)}
+				</section>
+				<section><h2 class="media">Series fotográficas</h2>
+					<p>Desfile 15 de Septiembre (2023), Autódromo (2023–2024), Veracruz, el Fox (2024), Vida cotidiana (2025)</p>
+				</section>
+			</div>
+		</div>
+		<p class="chica apagado">Actualizado en agosto de 2026. Referencias académicas y profesionales disponibles a solicitud. <a href="/exposiciones/">Detalle de las exposiciones</a></p>
+	</main>
+</BaseLayout>
+<script>document.getElementById('imprimir')!.addEventListener('click', () => print());</script>
+<style>
+	.cv { padding-block: 7rem var(--aire); display: grid; gap: 3rem; }
+	.cv > header { display: grid; gap: 1rem; }
+	.acciones { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
+	.hoja { display: grid; gap: 3rem; }
+	section { display: grid; gap: 0.5rem; margin-bottom: 2.5rem; }
+	h2 { margin-bottom: 0.4rem; }
+	h3 { font-size: 1.0625rem; font-weight: 640; line-height: 1.35; }
+	article { margin-bottom: 1.25rem; }
+	article ul:not(.expos) { list-style: disc; padding-left: 1.1em; }
+	aside a { overflow-wrap: anywhere; }
+	.expos li { display: grid; gap: 0 1.5rem; padding-block: 0.55rem; border-bottom: 1px solid var(--filo); }
+	@media (min-width: 700px) { .expos li { grid-template-columns: 1fr 13rem; } }
+	@media (min-width: 900px) { .hoja { grid-template-columns: 4fr 8fr; column-gap: clamp(2rem, 6vw, 7rem); } }
+	@media print {
+		.no-print { display: none; }
+		.cv { padding: 0; gap: 1.5rem; font-size: 10pt; }
+		.hoja { grid-template-columns: 4fr 8fr; gap: 2rem; }
+		section { margin-bottom: 1.2rem; }
+		article { break-inside: avoid; }
+	}
+</style>
+<style is:global>
+	@media print { body { background: #fff; } body > :not(main) { display: none !important; } }
+</style>

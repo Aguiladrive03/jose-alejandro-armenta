@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Lamina from '../components/Lamina.astro';
+import Muro from '../components/Muro.astro';
+import SmartImage from '../components/SmartImage.astro';
+
+const M = '/img/ilustracion/monstruos/';
+const H = '/img/ilustracion/huehues/';
+const calles = [
+	{ t: 't-tranvia', l: '6-a', c: '6', x: 72, y: 45, alt: 'Una avenida con paso elevado y trolebús, vista desde dentro de un auto.' },
+	{ t: 't-ambar', l: '7a', c: '7', x: 34, y: 62, alt: 'Un auto cruza una esquina con semáforo.' },
+	{ t: 't-electrico', l: '3', c: '3-copia', x: 40, y: 34, alt: 'La parte baja de un puente, con vigas en perspectiva.' },
+];
+const huehues = [
+	['manto-28054996392072', 'Manto'], ['penacho', 'Penacho, variante'], ['penacho-28055111427489', 'Penacho'], ['mascara-28055074371239', 'Máscara'],
+	['mascara-nana', 'Máscara nana'], ['guantes-28054895069677', 'Guantes'], ['sombrero', 'Sombrero'],
+];
+const estados = [
+	['1-b', 'Tráfico desde el auto, solo línea'], ['2-copia', 'La esquina a color, sobre blanco'], ['2-monstruo', 'La esquina con el monstruo'], ['2', 'La esquina a color'],
+	['4', 'Una rampa con barreras y árbol'], ['5', 'Una calle con camionetas, a medio color'], ['7-b', 'Un cruce, solo línea'],
+].map(([f, alt]) => ({ src: `${M}${f}.webp`, alt }));
+---
+<BaseLayout
+	title="Ilustración | José Alejandro Armenta"
+	description="Ilustración digital de José Alejandro Armenta: la serie Monstruos, dibujada de la línea al color, y los Huehues de Tlaxcala con sus máscaras, penachos y vestuario."
+	active="ilustracion" tono="t-electrico" canonicalPath="/ilustracion/"
+>
+	<main id="contenido">
+		<header class="portada t-electrico">
+			<div class="rejilla">
+				<div class="texto">
+					<h1 class="enorme">Ilustración</h1>
+					<p class="entrada">Personajes que salen de la línea y el color. Tradición y digital en una misma mesa.</p>
+				</div>
+				<Lamina linea={M + '5a.webp'} color={M + '5.webp'} x={62} y={60} encuadre="70% 50%" sizes="(min-width: 900px) 60vw, 100vw" prioridad
+					alt="Dibujo en línea sobre azul eléctrico: una calle con camionetas, cables y árboles. Al encenderla aparece a medio colorear." />
+			</div>
+		</header>
+
+		<section class="caja cedula" id="serie-monstruos">
+			<h2 class="grande">Monstruos</h2>
+			<p class="entrada columna">La ciudad vista desde el parabrisas y la banqueta. Primero la línea, después el color y, a veces, algo más grande que un edificio.</p>
+		</section>
+		<div class="tira">
+			{calles.map((c) => <Lamina class={c.t} linea={`${M}${c.l}.webp`} color={`${M}${c.c}.webp`} x={c.x} y={c.y} alt={c.alt} sizes="(min-width: 900px) 50vw, 100vw" />)}
+			<Lamina class="t-verde alta" linea={M + '8a.webp'} color={M + '8.webp'} x={48} y={42} prop="3 / 4" alt="Un callejón empedrado con escaleras y un arco al fondo." sizes="(min-width: 900px) 50vw, 100vw" />
+		</div>
+		<section class="caja estados">
+			<h3 class="media">Otros estados de los mismos dibujos</h3>
+			<Muro fotos={estados} pie="Serie Monstruos, ilustración digital" />
+		</section>
+
+		<section class="caja seccion" id="serie-huehues">
+			<div class="cedula-2">
+				<button type="button" class="pieza huehue" data-visor={H + 'huehue-v3.webp'} data-pie="Huehue. Ilustración digital"><SmartImage src={H + 'huehue-v3.webp'} alt="Huehue de Tlaxcala con penacho, máscara, manto, guantes y botas" sizes="(min-width: 900px) 40vw, 90vw" /></button>
+				<div>
+					<h2 class="grande">Huehues</h2>
+					<p class="entrada columna">Los personajes de los carnavales de Tlaxcala, dibujados en digital pieza por pieza.</p>
+					<ul>{huehues.map(([f, t]) => <li><button type="button" class="pieza" data-visor={`${H}${f}.webp`} data-pie={`${t}. Serie Huehues, ilustración digital`}><SmartImage src={`${H}${f}.webp`} alt={`${t} de huehue`} sizes="(min-width: 900px) 18vw, 45vw" /></button><span>{t}</span></li>)}</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="caja sueltas" id="serie-digital">
+			<h2 class="grande">Piezas sueltas</h2>
+			<Muro fotos={[{ src: '/img/ilustracion/la-luna.webp', alt: 'Una mano toca la luna, que se deshace en montañas, sobre un cielo verde oscuro', nombre: 'La luna' }, { src: '/img/ilustracion/city.webp', alt: 'Avenida con edificios y farola, solo en línea negra', nombre: 'City' }]} pie="Arte digital" />
+			<p class="chica apagado">La luna y City. Arte digital.</p>
+		</section>
+	</main>
+</BaseLayout>
+<style>
+	.cedula { padding-block: clamp(3.5rem, 8vw, 7rem) 2.5rem; display: grid; gap: 1.25rem; }
+	.tira { display: grid; }
+	.estados { padding-top: 3rem; display: grid; gap: 1.5rem; }
+	.estados :global(.pieza) { background: #fff; }
+	.cedula-2 { display: grid; gap: 2.5rem; }
+	.huehue img { width: 100%; }
+	.cedula-2 .entrada { margin-top: 1.25rem; }
+	ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 2rem 1.5rem; margin-top: 2.5rem; }
+	li { display: grid; grid-template-rows: 9.5rem auto; gap: 0.5rem; }
+	li .pieza { min-height: 0; }
+	li img { width: 100%; height: 100%; object-fit: contain; }
+	.sueltas { padding-bottom: var(--aire); display: grid; gap: 1.5rem; }
+	@media (min-width: 900px) {
+		.cedula { grid-template-columns: 5fr 7fr; align-items: end; }
+		.tira { grid-template-columns: 1fr 1fr; }
+		.cedula-2 { grid-template-columns: 5fr 7fr; column-gap: clamp(2rem, 6vw, 7rem); align-items: center; }
+		.tira :global(.alta) { grid-column: 2; grid-row: 1 / 3; }
+		.tira :global(.alta .linea) { height: 100%; aspect-ratio: auto; }
+		.tira :global(.lamina:nth-child(3)) { grid-column: 1 / 3; }
+		.tira :global(.lamina:nth-child(3) .linea) { aspect-ratio: 16 / 7; }
+	}
+</style>

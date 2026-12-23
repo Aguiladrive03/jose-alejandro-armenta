@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Entrada from '../../components/Entrada.astro';
+import fs from 'node:fs';
+
+export function getStaticPaths() {
+  const data = JSON.parse(fs.readFileSync('public/data/bitacora.json', 'utf8'));
+  return data.filter((post) => post.status !== 'draft').map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const SITE_URL = 'https://jose-alejandro-armenta-aguila.genesysarts.com';
+const postUrl = `${SITE_URL}/bitacora/${post.slug}/`;
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.description,
+  datePublished: new Date(post.date).toISOString(),
+  dateModified: new Date(post.date).toISOString(),
+  ...(post.image ? { image: new URL(post.image, SITE_URL).toString() } : {}),
+  author: { '@type': 'Person', name: 'José Alejandro Armenta', url: SITE_URL },
+  publisher: { '@type': 'Person', name: 'José Alejandro Armenta' },
+  mainEntityOfPage: postUrl,
+  ...(post.tags?.length ? { keywords: post.tags.join(', ') } : {}),
+};
+---
+<BaseLayout
+  title={`${post.title} | Bitácora de José Alejandro Armenta`}
+  description={post.description?.replace(/\\"/g, '"')}
+  active="bitacora"
+  lang="es"
+  canonicalPath={`/bitacora/${post.slug}/`}
+  image={post.image}
+  type="article"
+  publishedTime={new Date(post.date).toISOString()}
+  schema={[articleSchema]}
+>
+  <Entrada post={post} />
+</BaseLayout>

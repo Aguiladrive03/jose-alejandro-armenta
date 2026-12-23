@@ -1,0 +1,50 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+dev-server.log
+dev-server.err.log
+
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# ===== ARM — no publicar credenciales ni material crudo =====
+
+# Credenciales reales del panel (usa la plantilla config.example.php)
+public/panel/config.php
+
+# Material original crudo (solo en local)
+.image-originals/
+.video-originals/
+.site-originals/
+
+# Paquetes de despliegue generados
+*.zip
+
+# PDF generado en la raíz (el canónico está en public/brief-curriculum.pdf)
+/brief-curriculum.pdf
+
+# Datos sensibles y subidas que genera el panel en runtime
+public/data/.backups/
+public/data/.security/
+public/data/.trash/
+public/uploads/*
+!public/uploads/.htaccess

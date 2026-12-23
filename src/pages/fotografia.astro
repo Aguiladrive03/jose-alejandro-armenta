@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Lamina from '../components/Lamina.astro';
+import Muro from '../components/Muro.astro';
+import { serie } from '../data/fotos';
+
+const M = '/img/ilustracion/monstruos/';
+const series = [
+	{ key: 'autodromo', titulo: 'Autódromo', cuando: '2023–2024', desc: 'Lo que busco con la serie es que el auto deje de ser un objeto y se vuelva materia: luz, reflejo, geometría.', nota: { t: 'Primera luz en el autódromo', h: 'primera-luz-autodromo' }, ...serie('autos/autodromo', ['DSC_0046', 'DSC_0072', 'DSC_0021', 'DSC_0012', 'DSC_0002', 'DSC_0024', 'DSC_0155', 'DSC_0170']) },
+	{ key: 'dia-muertos', titulo: 'Día de Muertos', cuando: '2024', desc: 'Trabajé con dos paletas que definen esta fecha: el verde de la esperanza y el vino de la memoria.', nota: { t: 'La tradición en Tlaxcala', h: 'dia-muertos-tradicion' }, ...serie('dia-muertos', ['DSC_0234', 'DSC_0242', 'DSC_0040', 'DSC_0120', 'DSC_0294', 'DSC_0258', 'DSC_0268']) },
+	{ key: 'desfile', titulo: 'Desfile 15 de Septiembre', cuando: '2023', desc: 'Un desfile es un estudio abierto: la luz cambia cada cuadra y el encuadre tiene fecha de caducidad.', nota: { t: 'Detrás de las tomas', h: 'desfile-quince-septiembre' }, ...serie('autos/desfile', ['DSC_8751', 'DSC_8715', 'DSC_8719', 'DSC_8610', 'DSC_8637', 'DSC_8718', 'DSC_8646', 'DSC_8713']) },
+	{ key: 'veracruz', titulo: 'Veracruz, el Fox', cuando: '2024', desc: 'Ya no era el auto en el circuito con luz controlada; era el auto contra la humedad de la costa, el sol alto del mediodía y los reflejos que solo da la carretera.', nota: { t: 'El viaje a Veracruz', h: 'el-fox-en-veracruz' }, ...serie('autos/veracruz', ['mus6', 'Fox1', 'mus3', 'mus1', 'insta-horizontal', 'mus5']) },
+	{ key: 'cotidiano', titulo: 'Vida cotidiana', cuando: '2023–2025', desc: 'La fotografía de calle no busca: encuentra. Lo cotidiano es la repetición que se vuelve ritual, y en ese ritual hay belleza si sabes dónde buscar.', nota: { t: 'La luz sin guion', h: 'vida-cotidiana-luz-sin-guion' }, ...serie('cotidiano', ['IMG_20251001_171716_923', 'IMG_20240603_123931', 'IMG_20251112_154221_887', 'DSC_9035', 'IMG_20251211_123047_390', 'IMG_20250801_134844_741', 'IMG_20251113_114751_162', 'DSC_9083', 'IMG_20251127_111626_122', 'IMG_20250904_190056_716', 'IMG_20240603_124428']) },
+	{ key: 'caminata-2023', titulo: 'Caminata fotográfica', cuando: '2023', desc: 'Una plaza de toros, una torre y un torero, en color y en blanco y negro.', ...serie('caminata-2023', ['DSC_3114', 'DSC_3037 A', 'DSC_3075 A', 'F2 8', 'DSC_3006', 'DSC_3033', 'DSC_3037']) },
+];
+---
+<BaseLayout
+	title="Fotografía | José Alejandro Armenta"
+	description="Seis series fotográficas de José Alejandro Armenta: autódromo, desfile, Veracruz, Día de Muertos, vida cotidiana y caminata fotográfica."
+	active="fotografia" tono="t-vino" canonicalPath="/fotografia/"
+>
+	<main id="contenido">
+		<header class="portada t-vino">
+			<div class="rejilla">
+				<div class="texto">
+					<h1 class="enorme">Fotografía</h1>
+					<p class="entrada">Lo que realmente fotografío es la velocidad, la tensión, el instante antes de la curva.</p>
+				</div>
+				<Lamina linea={M + '1.webp'} color={M + '1-b.webp'} x={58} y={56} encuadre="60% 100%" sizes="(min-width: 900px) 60vw, 100vw" prioridad
+					alt="Dibujo en línea sobre vino: el tráfico visto desde dentro de un auto, con un vocho adelante." />
+			</div>
+		</header>
+		<nav class="caja indice" aria-label="Series">
+			{series.map((s) => <a href={`#serie-${s.key}`}>{s.titulo}</a>)}
+		</nav>
+		{series.map((s) => (
+			<section class="caja serie" id={`serie-${s.key}`}>
+				<div class="cedula">
+					<h2 class="grande">{s.titulo}</h2>
+					<div class="columna">
+						<p>{s.desc}</p>
+						<p class="chica apagado">{s.cuando}. {s.total} fotografías.{s.nota && <> <a href={`/bitacora/${s.nota.h}/`}>{s.nota.t}</a></>}</p>
+					</div>
+				</div>
+				<Muro fotos={s.seleccion} pie={`${s.titulo}, ${s.cuando}`} principal />
+				{s.resto.length > 0 && (
+					<details class="mas"><summary>Ver las otras {s.resto.length} de la serie</summary><Muro fotos={s.resto} pie={`${s.titulo}, ${s.cuando}`} /></details>
+				)}
+			</section>
+		))}
+		<section class="t-vino">
+			<div class="caja seccion cierre">
+				<div class="columna">
+					<h2 class="grande" id="talleres">Talleres de fotografía</h2>
+					<p class="entrada">Comparto lo que sé: cámara en mano, luz y composición para quien empieza o quiere soltarse del automático. Para grupos, escuelas y espacios culturales.</p>
+					<ul>
+						<li>Cámara manual: velocidad, diafragma e ISO sin miedo.</li>
+						<li>Composición y luz natural para fotografía de calle.</li>
+						<li>Edición ligera para sacar el máximo de cada toma.</li>
+						<li>Práctica en campo: salimos a disparar y revisamos juntos.</li>
+					</ul>
+				</div>
+				<div class="columna">
+					<h2 class="media">¿Te interesa alguna pieza o serie?</h2>
+					<p>Si requieres piezas impresas de archivo, licencias o colaboración en exposiciones, escríbeme.</p>
+					<a class="boton" href="/contacto/?solicitud=compra">Consultar una pieza</a>
+				</div>
+			</div>
+		</section>
+	</main>
+</BaseLayout>
+<style>
+	.indice { display: flex; flex-wrap: wrap; gap: 0 1.75rem; padding-block: 1.25rem; }
+	.indice a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+	.serie { padding-block: clamp(3rem, 7vw, 6.5rem); }
+	.cedula { display: grid; gap: 1.25rem; margin-bottom: clamp(1.5rem, 3vw, 2.75rem); }
+	.cierre { display: grid; gap: 3.5rem; }
+	.cierre ul { list-style: disc; padding-left: 1.2em; }
+	@media (min-width: 900px) { .cedula, .cierre { grid-template-columns: 7fr 5fr; column-gap: clamp(2rem, 6vw, 7rem); align-items: end; } }
+</style>

@@ -1,0 +1,32 @@
+Options -Indexes
+
+# Archivos internos del panel: nunca se sirven por web.
+<FilesMatch "^(config|lib)\.php$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_php.c>
+  php_flag display_errors Off
+</IfModule>
+
+# Cabeceras defensivas para el panel (además de las que envía PHP).
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+</IfModule>
+
+# Segunda capa opcional con HTTP Auth. Descomenta y ajusta la ruta del
+# .htpasswd cuando quieras exigir usuario/contraseña también en Apache.
+# <IfModule mod_authn_file.c>
+#   AuthType Basic
+#   AuthName "Estudio ARM"
+#   AuthUserFile /home/TU_USUARIO/.htpasswd-arm
+#   Require valid-user
+# </IfModule>

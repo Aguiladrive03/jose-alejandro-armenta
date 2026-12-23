@@ -1,0 +1,76 @@
+---
+/**
+ * Una lámina de la serie Monstruos en sus dos estados: la línea sobre color
+ * plano y, dentro de un círculo de luz, la versión a color. La luz sigue al
+ * cursor o al dedo; si nadie la mueve, pasea sola. El botón enciende todo.
+ */
+import SmartImage from './SmartImage.astro';
+interface Props {
+	linea: string;
+	color: string;
+	alt: string;
+	/** Punto de interés donde arranca la luz, en % */
+	x?: number;
+	y?: number;
+	encuadre?: string;
+	prop?: string;
+	papel?: string;
+	sizes?: string;
+	prioridad?: boolean;
+	class?: string;
+}
+const { linea, color, alt, x = 50, y = 50, encuadre = '50% 50%', prop = '4 / 3', papel, sizes = '100vw', prioridad = false, class: c } = Astro.props;
+const carga = prioridad ? 'eager' : 'lazy';
+---
+<div class:list={['lamina', c]} data-lamina data-x={x} data-y={y} style={`--x:${x}%;--y:${y}%;--enc:${encuadre};--prop:${prop};${papel ? `--papel:${papel}` : ''}`}>
+	<SmartImage class="linea" src={linea} alt={alt} sizes={sizes} loading={carga} fetchpriority={prioridad ? 'high' : undefined} draggable={false} />
+	<div class="encendida" aria-hidden="true"><SmartImage src={color} alt="" sizes={sizes} loading={carga} draggable={false} /></div>
+	<button type="button" class="interruptor" aria-pressed="false">Encender todo</button>
+</div>
+
+<script>
+	const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	document.querySelectorAll<HTMLElement>('[data-lamina]').forEach((el) => {
+		const x0 = Number(el.dataset.x), y0 = Number(el.dataset.y);
+		let x = x0, y = y0, mx = x0, my = y0;
+		let ultimo = -1e9, enVista = false, cuadro = 0;
+		const boton = el.querySelector<HTMLButtonElement>('.interruptor')!;
+
+		const mover = (e: PointerEvent) => {
+			const r = el.getBoundingClientRect();
+			mx = ((e.clientX - r.left) / r.width) * 100;
+			my = ((e.clientY - r.top) / r.height) * 100;
+			ultimo = performance.now();
+			if (quieto) pintar(mx, my);
+		};
+		const pintar = (a: number, b: number) => {
+			el.style.setProperty('--x', a.toFixed(2) + '%');
+			el.style.setProperty('--y', b.toFixed(2) + '%');
+		};
+		const paso = (t: number) => {
+			if (t - ultimo > 1800) {
+				mx = x0 + Math.sin(t / 2300) * 17;
+				my = y0 + Math.sin(t / 1700 + 1) * 9;
+			}
+			x += (mx - x) * 0.075;
+			y += (my - y) * 0.075;
+			pintar(x, y);
+			cuadro = enVista ? requestAnimationFrame(paso) : 0;
+		};
+		el.addEventListener('pointermove', mover);
+		el.addEventListener('pointerdown', mover);
+		boton.addEventListener('click', () => {
+			el.classList.add('moviendo');
+			const toda = el.classList.toggle('toda');
+			boton.setAttribute('aria-pressed', String(toda));
+			boton.textContent = toda ? 'Volver a la línea' : 'Encender todo';
+			setTimeout(() => el.classList.remove('moviendo'), 1100);
+		});
+		if (!quieto) {
+			new IntersectionObserver(([e]) => {
+				enVista = e.isIntersecting;
+				if (enVista && !cuadro) cuadro = requestAnimationFrame(paso);
+			}).observe(el);
+		}
+	});
+</script>

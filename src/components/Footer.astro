@@ -1,0 +1,36 @@
+---
+import Boletin from './Boletin.astro';
+const KOFI_URL = 'https://ko-fi.com/jalejandroarmenta';
+const INSTAGRAM = 'https://www.instagram.com/jalejandro_armenta';
+const FACEBOOK = 'https://www.facebook.com/share/1DM1SkxvgJ/';
+const LINKEDIN = 'https://www.linkedin.com/in/j-alejandro-armenta-267279297';
+const WHATSAPP = 'https://wa.me/522411385627?text=' + encodeURIComponent('Hola ARM, vi tu sitio y quiero platicar contigo sobre un proyecto.');
+---
+<footer class="t-firma">
+	<div class="caja pie">
+		<img class="firma" src="/img/arm-logo.webp" alt="ARM, firma de José Alejandro Armenta" width="583" height="456" loading="lazy" decoding="async" />
+		<div class="datos">
+			<p class="grande">Escríbeme, cuéntame tu idea.</p>
+			<ul class="enlaces">
+				<li><a href={WHATSAPP} target="_blank" rel="noopener">WhatsApp</a></li>
+				<li><a href="mailto:armentaguila033@gmail.com">Correo</a></li>
+				<li><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a></li>
+				<li><a href={FACEBOOK} target="_blank" rel="noopener">Facebook</a></li>
+				<li><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a></li>
+				<li><a href={KOFI_URL} target="_blank" rel="noopener">Invitarme un café</a></li>
+				<li><a href="/cv/">CV</a></li>
+			</ul>
+			<Boletin id="nl-pie" />
+			<p class="chica">© {new Date().getFullYear()} José Alejandro Armenta. Todos los derechos reservados. Tlaxcala, México.</p>
+		</div>
+	</div>
+</footer>
+<style>
+	.pie { display: grid; gap: 2rem; padding-block: clamp(2rem, 5vw, 5rem); }
+	.firma { width: min(100%, 24rem); }
+	.datos { display: grid; gap: 2rem; align-content: center; }
+	.enlaces { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+	.enlaces a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+	.enlaces a:hover { text-decoration-thickness: 3px; }
+	@media (min-width: 900px) { .pie { grid-template-columns: 5fr 7fr; align-items: center; } .firma { width: 100%; } }
+</style>

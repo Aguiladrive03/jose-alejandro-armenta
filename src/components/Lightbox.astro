@@ -1,0 +1,75 @@
+---
+// Visor de obra. Abre cualquier elemento con [data-visor]; delegado en document
+// para que funcione también con el contenido que se vuelve a pintar desde /data.
+---
+<dialog id="visor" aria-label="Obra ampliada">
+	<img id="visor-img" alt="" draggable="false" />
+	<div class="barra">
+		<p id="visor-pie" aria-live="polite"></p>
+		<div class="mandos">
+			<button type="button" data-paso="-1" aria-label="Anterior">←</button>
+			<button type="button" data-paso="1" aria-label="Siguiente">→</button>
+			<button type="button" data-cerrar>Cerrar</button>
+		</div>
+	</div>
+</dialog>
+
+<style>
+	dialog { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: var(--sala); color: var(--luz); --foco: #fff; }
+	dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+	img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+	.barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem var(--margen); padding-bottom: max(0.6rem, env(safe-area-inset-bottom)); font-size: 0.9375rem; line-height: 1.35; }
+	.mandos { display: flex; flex-shrink: 0; }
+	.mandos button { min-width: 2.9rem; min-height: 2.9rem; padding-inline: 0.7rem; font-size: 1rem; }
+	.mandos button:hover { background: #ffffff22; }
+</style>
+
+<script>
+	const d = document.getElementById('visor') as HTMLDialogElement;
+	const img = document.getElementById('visor-img') as HTMLImageElement;
+	const pie = document.getElementById('visor-pie')!;
+	let actual: HTMLElement | null = null;
+	/* Solo las piezas de la misma serie y a la vista: las que están en un bloque cerrado no cuentan. */
+	const piezas = (el = actual) => [...(el?.closest('.expo, section') ?? document).querySelectorAll<HTMLElement>('[data-visor]')].filter((e) => e.getClientRects().length);
+	const mostrar = (el: HTMLElement) => {
+		actual = el;
+		const mini = el.querySelector('img');
+		const lista = piezas();
+		img.src = mini?.currentSrc || el.dataset.visor!;
+		img.alt = mini?.alt ?? '';
+		const grande = new Image();
+		grande.onload = () => { if (actual === el) img.src = grande.src; };
+		grande.src = el.dataset.visor!;
+		pie.textContent = `${el.dataset.pie ?? ''} (${lista.indexOf(el) + 1} de ${lista.length})`;
+	};
+	const paso = (n: number) => {
+		const l = piezas();
+		if (actual) mostrar(l[(l.indexOf(actual) + n + l.length) % l.length]);
+	};
+	document.addEventListener('click', (e) => {
+		const t = (e.target as Element).closest<HTMLElement>('[data-visor]');
+		if (!t) return;
+		mostrar(t);
+		d.showModal();
+		document.documentElement.style.overflow = 'hidden';
+	});
+	d.addEventListener('click', (e) => {
+		const b = (e.target as Element).closest('button');
+		if (b?.dataset.paso) paso(Number(b.dataset.paso));
+		else if (b) d.close();
+	});
+	d.addEventListener('close', () => {
+		document.documentElement.style.overflow = '';
+		actual?.focus();
+	});
+	d.addEventListener('keydown', (e) => {
+		if (e.key === 'ArrowRight') paso(1);
+		if (e.key === 'ArrowLeft') paso(-1);
+	});
+	let x0 = 0;
+	img.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+	img.addEventListener('touchend', (e) => {
+		const dx = e.changedTouches[0].clientX - x0;
+		if (Math.abs(dx) > 45) paso(dx < 0 ? 1 : -1);
+	}, { passive: true });
+</script>

@@ -1,0 +1,65 @@
+---
+interface Props { active: string; tono?: string }
+const { active, tono = '' } = Astro.props;
+const nav = [
+	{ id: 'fotografia', t: 'Fotografía', c: 't-vino' },
+	{ id: 'ilustracion', t: 'Ilustración', c: 't-electrico' },
+	{ id: 'mapping', t: 'Mapping', c: 't-sala' },
+	{ id: 'exposiciones', t: 'Museos', c: 't-verde' },
+	{ id: 'sobre-mi', t: 'Sobre mí', c: 't-tranvia' },
+	{ id: 'bitacora', t: 'Bitácora', c: 't-calle' },
+	{ id: 'contacto', t: 'Contacto', c: 't-ambar' },
+];
+---
+<header class:list={['cabeza', tono]} id="cabeza">
+	<a class="nombre" href="/" aria-current={active === 'inicio' ? 'page' : undefined}>José Alejandro Armenta</a>
+	<nav class="ancho" aria-label="Principal">
+		{nav.map((n) => <a href={`/${n.id}/`} aria-current={active === n.id ? 'page' : undefined}>{n.t}</a>)}
+	</nav>
+	<button type="button" class="abrir" id="abrir-menu" aria-haspopup="dialog">Menú</button>
+</header>
+<dialog id="menu" aria-label="Menú">
+	<div class="arriba"><a class="nombre" href="/">José Alejandro Armenta</a><button type="button" class="abrir" id="cerrar-menu">Cerrar</button></div>
+	<nav aria-label="Principal">
+		{nav.map((n, i) => <a class={n.c} style={`--i:${i}`} href={`/${n.id}/`} aria-current={active === n.id ? 'page' : undefined}>{n.t}</a>)}
+	</nav>
+</dialog>
+
+<style>
+	.cabeza { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 4.25rem; padding-inline: var(--margen); transition: transform 0.4s var(--suave); }
+	.cabeza:not(.pegada) { background: transparent; }
+	.cabeza.pegada { background: var(--muro); color: var(--tinta); --foco: var(--electrico); }
+	.cabeza.fuera:not(:focus-within) { transform: translateY(-100%); }
+	a { text-decoration: none; }
+	.nombre { font-weight: 640; font-stretch: 112%; letter-spacing: -0.01em; display: inline-flex; align-items: center; min-height: 2.75rem; }
+	.ancho { display: none; gap: clamp(1rem, 1.9vw, 1.9rem); }
+	.ancho a { padding-block: 0.6rem; font-size: 1rem; }
+	.ancho a:hover, .ancho a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+	.abrir { min-height: 2.75rem; min-width: 2.75rem; font-weight: 640; text-align: right; }
+	@media (min-width: 1040px) { .ancho { display: flex; } .cabeza .abrir { display: none; } }
+
+	dialog { width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: var(--muro); color: var(--tinta); }
+	dialog[open] { display: flex; flex-direction: column; }
+	.arriba { display: flex; justify-content: space-between; align-items: center; min-height: 4.25rem; padding-inline: var(--margen); }
+	dialog nav { flex: 1; display: flex; flex-direction: column; }
+	dialog nav a { flex: 1; display: flex; align-items: center; padding-inline: var(--margen); font-size: clamp(1.6rem, 8vw, 2.4rem); font-weight: 620; font-stretch: 125%; letter-spacing: -0.03em; animation: pintar 0.55s var(--suave) both; animation-delay: calc(var(--i) * 35ms); outline-offset: -5px; }
+	dialog nav a[aria-current]::after { content: '·'; margin-left: 0.4em; }
+	@keyframes pintar { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+</style>
+
+<script>
+	const c = document.getElementById('cabeza')!;
+	let antes = scrollY;
+	const mirar = () => {
+		const y = scrollY;
+		c.classList.toggle('pegada', y > 90);
+		c.classList.toggle('fuera', y > 90 && y > antes);
+		antes = y;
+	};
+	addEventListener('scroll', mirar, { passive: true });
+	mirar();
+	const menu = document.getElementById('menu') as HTMLDialogElement;
+	document.getElementById('abrir-menu')!.addEventListener('click', () => menu.showModal());
+	document.getElementById('cerrar-menu')!.addEventListener('click', () => menu.close());
+	matchMedia('(min-width: 1040px)').addEventListener('change', () => menu.close());
+</script>

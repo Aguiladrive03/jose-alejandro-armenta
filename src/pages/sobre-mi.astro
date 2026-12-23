@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Lamina from '../components/Lamina.astro';
+import SmartImage from '../components/SmartImage.astro';
+import gustos from '../data/gustos.json';
+const M = '/img/ilustracion/monstruos/';
+---
+<BaseLayout
+	title="Sobre mí | José Alejandro Armenta"
+	description="José Alejandro Armenta, artista visual y fotógrafo nacido en la Ciudad de México en 2000 y radicado en Tlaxcala: su historia, su declaración artística y lo que le gusta."
+	active="sobre-mi" tono="t-tranvia" canonicalPath="/sobre-mi/"
+>
+	<main id="contenido">
+		<header class="portada t-tranvia">
+			<div class="rejilla">
+				<div class="texto">
+					<h1 class="enorme">Sobre mí</h1>
+					<p class="entrada">Soy José Alejandro Armenta, artista visual y fotógrafo de autos. Nací en la Ciudad de México en 2000 y vivo en Tlaxcala.</p>
+				</div>
+				<Lamina linea={M + '6-a.webp'} color={M + '6.webp'} x={72} y={45} encuadre="70% 50%" sizes="(min-width: 900px) 60vw, 100vw" prioridad
+					alt="Dibujo en línea sobre azul grisáceo: una avenida con paso elevado y trolebús, vista desde un auto." />
+			</div>
+		</header>
+
+		<section class="caja seccion historia">
+			<div class="abre"><SmartImage src="/img/retrato.webp" alt="Retrato en blanco y negro de José Alejandro Armenta en un parque" sizes="(min-width: 900px) 40vw, 100vw" /></div>
+			<div class="columna">
+				<h2 class="grande">Mi historia</h2>
+				<p class="entrada">De pequeño empecé dibujando; siempre me gustó crear cosas con las manos. La fotografía llegó después, en la preparatoria, y desde entonces no he parado. Estudié la Facultad de Diseño, Arte y Arquitectura de la UAT y sigo aprendiendo por mi cuenta, a mi ritmo: cursos, experimentos y muchos disparos.</p>
+				<p>Nos mudamos a Tlaxcala por mi papá, que es originario de la región; aquí crecí, conocí los museos y empecé a mostrar mi trabajo. Hoy vivo entre la fotografía y el arte digital, incluido el video mapping: busco que cada imagen, además de verse bien, diga algo que valga la pena.</p>
+				<p>Una de las cosas de las que más orgulloso estoy es trabajar en la exposición de Cholombianos: reacondicionamos una sala completa para video mapping, adaptándola desde cero hasta proyectar el interior de un bocho en sus cuatro paredes. Antes había hecho mappings, pero esa fue una adaptación total.</p>
+				<p><a class="flecha" href="/cv/">Ver el CV completo</a></p>
+			</div>
+		</section>
+
+		<section class="t-tranvia">
+			<div class="caja seccion declara">
+				<h2 class="grande">El automóvil como motivo y el viaje como método</h2>
+				<div class="columna entrada">
+					<p>Mi trabajo parte del movimiento. Me interesa el instante en que la máquina y la luz se vuelven una sola cosa, y por eso fotografío pistas, carreteras y celebraciones con la cámara como una extensión de la mirada.</p>
+					<p>En paralelo, exploro el video mapping para convertir la arquitectura y los objetos en superficies vivas: cada proyección es una imagen que también quiere decir algo. Autodidacta por convicción, sigo aprendiendo para que mi obra no solo se vea, sino que comunique.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="caja seccion">
+			<h2 class="grande">Lo que me gusta</h2>
+			<dl>{gustos.map((g) => <div><dt class="media">{g.n}</dt><dd>{g.t}</dd></div>)}</dl>
+		</section>
+
+		<section class="caja otros">
+			<div class="columna">
+				<h2 class="media">Genesis Arts Studio</h2>
+				<p>En paralelo a mi obra, cofundé Genesis Arts Studio, una agencia creativa digital en Tlaxcala. Ahí ayudo a marcas y artistas con diseño de identidad, sitios web y contenido.</p>
+				<p><a class="flecha" href="https://genesysarts.com" target="_blank" rel="noopener">genesysarts.com</a></p>
+			</div>
+			<div class="columna" lang="en">
+				<h2 class="media">In English</h2>
+				<p>José Alejandro Armenta (b. 2000, Mexico City) is a visual artist and car photographer based in Tlaxcala, Mexico. His work moves between automotive photography, digital art and video mapping: speedways, parades, road trips and everyday life in Mexico. Since 2022 he has taken part in the production of 28 exhibitions (installation, curation and maintenance) across Tlaxcala's main museums, including the Museo de Arte de Tlaxcala (MAT).</p>
+				<p>Open for commissions worldwide: sessions, mapping installations and visual content. He replies within 24–48 hours.</p>
+				<p><a class="flecha" href="/contacto/">Get in touch</a></p>
+			</div>
+		</section>
+	</main>
+</BaseLayout>
+<style>
+	.historia, .declara, .otros { display: grid; gap: 2.5rem; }
+	.historia img { width: 100%; }
+	dl { margin-top: 2.5rem; border-top: 1px solid var(--filo); }
+	dl > div { display: grid; gap: 0.75rem; padding-block: 1.75rem; border-bottom: 1px solid var(--filo); }
+	dd { max-width: 68ch; }
+	.otros { padding-bottom: var(--aire); }
+	@media (min-width: 900px) {
+		.historia { grid-template-columns: 5fr 6fr; column-gap: clamp(2rem, 6vw, 7rem); align-items: start; }
+		.declara, .otros { grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 6vw, 7rem); }
+		dl > div { grid-template-columns: 4fr 8fr; }
+	}
+</style>

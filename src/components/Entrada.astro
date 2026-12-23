@@ -1,0 +1,58 @@
+---
+/** Cuerpo de una entrada. Sin `post` funciona como plantilla para las que crea el panel. */
+import manifest from '../data/image-manifest.json';
+import { fecha, img, markdown, type Entrada } from '../lib/render';
+interface Props { post?: Entrada }
+const { post } = Astro.props;
+const meta = post ? `${fecha(post.date)}${post.series ? `. ${post.series === 'AutoS' ? 'Autos' : post.series}` : ''}` : '';
+---
+<main id="contenido">
+	<article data-slug={post?.slug}>
+		<header>
+			<a class="volver" href="/bitacora/">Bitácora</a>
+			<h1 class="grande" id="post-titulo">{post?.title ?? 'Cargando…'}</h1>
+			<p class="apagado" id="post-meta">{meta}</p>
+		</header>
+		<figure id="post-imagen" set:html={post?.image ? img({ src: post.image, srcset: post.imageSrcset, width: post.imageWidth, height: post.imageHeight }, post.imageAlt ?? post.title, '(min-width: 900px) 70rem, 100vw', manifest).replace('loading="lazy"', '') : ''} />
+		<div class="cuerpo" id="post-cuerpo" set:html={markdown(post?.body)} />
+		<nav aria-label="Seguir"><a class="flecha" href="/bitacora/">Todas las entradas</a></nav>
+	</article>
+</main>
+<script>
+	import { fecha, img, markdown, type Entrada } from '../lib/render';
+	const art = document.querySelector<HTMLElement>('article[data-slug], article')!;
+	/* Las entradas nuevas del panel llegan aquí por .htaccess: /bitacora/<slug>/ */
+	const slug = art.dataset.slug ?? new URLSearchParams(location.search).get('slug') ?? location.pathname.split('/').filter(Boolean)[1];
+	const $ = (id: string) => document.getElementById(id)!;
+	const falta = () => { if (!art.dataset.slug) $('post-titulo').textContent = 'No encontré esta entrada.'; };
+	fetch('/data/bitacora.json', { cache: 'no-store' })
+		.then((r) => (r.ok ? r.json() : null))
+		.then((l) => {
+			const p: Entrada | undefined = Array.isArray(l) ? l.find((x: Entrada) => x.slug === slug && (art.dataset.slug || x.status !== 'draft')) : undefined;
+			if (!p) return falta();
+			$('post-titulo').textContent = p.title;
+			$('post-meta').textContent = `${fecha(p.date)}${p.series ? `. ${p.series === 'AutoS' ? 'Autos' : p.series}` : ''}`;
+			const cuerpo = markdown(p.body);
+			const tmp = document.createElement('div');
+			tmp.innerHTML = cuerpo;
+			if (tmp.innerHTML !== $('post-cuerpo').innerHTML) $('post-cuerpo').innerHTML = cuerpo;
+			if (!art.dataset.slug) {
+				document.title = `${p.title} | Bitácora de José Alejandro Armenta`;
+				if (p.image) $('post-imagen').innerHTML = img({ src: p.image, srcset: p.imageSrcset, width: p.imageWidth, height: p.imageHeight }, p.imageAlt ?? p.title, '100vw');
+			}
+		})
+		.catch(falta);
+</script>
+<style is:global>
+	article { padding: 7rem var(--margen) var(--aire); max-width: 78rem; margin-inline: auto; }
+	article > header { display: grid; gap: 1rem; margin-bottom: 2.5rem; justify-items: start; }
+	article .volver { display: inline-flex; align-items: center; min-height: 2.75rem; }
+	#post-imagen img { width: 100%; max-height: 85svh; object-fit: contain; object-position: left; }
+	.cuerpo { max-width: 66ch; margin: 3rem auto; font-size: 1.125rem; line-height: 1.65; }
+	.cuerpo > * + * { margin-top: 1.3em; }
+	.cuerpo h2, .cuerpo h3 { font-size: 1.6rem; line-height: 1.15; font-weight: 620; font-stretch: 118%; letter-spacing: -0.02em; margin-top: 2em; }
+	.cuerpo ul { list-style: disc; padding-left: 1.2em; }
+	.cuerpo blockquote { font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; margin-block: 1.6em; }
+	.cuerpo img { max-height: 85svh; width: auto; margin-inline: auto; }
+	article > nav { font-size: 1.125rem; max-width: 66ch; margin-inline: auto; }
+</style>
