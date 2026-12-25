@@ -1,5 +1,43 @@
 {
   "fotos": {
+    "Memoria Presente": [
+      {
+        "src": "/img/mapping/memoria-presente/portada.webp",
+        "name": "Registro en sala"
+      },
+      {
+        "src": "/img/mapping/memoria-presente/proyector-01.webp",
+        "name": "Proyector 1 · Agua 1"
+      },
+      {
+        "src": "/img/mapping/memoria-presente/proyector-02.webp",
+        "name": "Proyector 2 · Agua 2"
+      },
+      {
+        "src": "/img/mapping/memoria-presente/proyector-03.webp",
+        "name": "Proyector 3 · Agua 3"
+      },
+      {
+        "src": "/img/mapping/memoria-presente/proyector-04.webp",
+        "name": "Proyector 4 · Agua 4"
+      },
+      {
+        "src": "/img/mapping/memoria-presente/proyector-05.webp",
+        "name": "Proyector 5 · Agua 5"
+      },
+      {
+        "src": "/img/mapping/memoria-presente/muro-limpio.webp",
+        "name": "Muro limpio"
+      },
+      {
+        "src": "/img/mapping/memoria-presente/muro-abandonado.webp",
+        "name": "Muro abandonado"
+      },
+      {
+        "src": "/img/mapping/memoria-presente/desierto.webp",
+        "name": "Desierto"
+      }
+    ],
     "Sembrador de Nubes": [
       {
         "src": "/img/expos/sembrador-de-nubes.webp",
@@ -1166,6 +1204,27 @@
     ]
   },
   "venues": [
+    {
+      "id": "secretaria",
+      "short": "SECRETARÍA",
+      "name": "SECRETARÍA DE CULTURA DE TLAXCALA",
+      "address": "TLAXCALA",
+      "accent": "accent-amber",
+      "exhibitions": [
+        {
+          "title": "Memoria Presente",
+          "date": "SECRETARÍA / DIC 2026 — FEB 2027",
+          "desc": "Exposición colectiva con 115 obras de pintura, dibujo, fotografía, escultura e instalación. Participo con una pieza de video mapping y en el montaje: programación de Arduino en piezas móviles con detección de movimiento, iluminación RGB en una sala y proyección en otra. Curaduría de Alan Peña Nezahuatl; hasta el 28 de febrero de 2027.",
+          "tags": [
+            "COLECTIVA",
+            "VIDEO MAPPING",
+            "MONTAJE",
+            "ARDUINO"
+          ],
+          "featured": true
+        }
+      ]
+    },
     {
       "id": "mat",
       "short": "MAT",

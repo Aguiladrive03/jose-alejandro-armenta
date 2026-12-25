@@ -1,14 +1,17 @@
 from pathlib import Path
+from xml.sax.saxutils import escape
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
 from reportlab.lib.units import mm
+from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.platypus import Paragraph
 from PIL import Image
 
-ROOT = Path(r'D:\Alejandro\astro')
-OUT = ROOT / 'brief-curriculum.pdf'
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'public' / 'brief-curriculum.pdf'
 IMG = ROOT / 'public' / 'img'
 LOGO = IMG / 'arm-logo.webp'
 RETRATO = IMG / 'retrato.webp'
@@ -153,13 +156,14 @@ def kv(label, value, y, labelw=38 * mm, size=8.8):
 
 
 def bullet(label, detail, y, indent=0):
+    x = M + indent + 5 * mm
     c.setFillColor(PRIMARY)
     c.circle(M + indent + 1.4 * mm, y + 1 * mm, 1.1 * mm, stroke=0, fill=1)
-    c.setFont('Sans-Bold', 9)
-    c.setFillColor(TEXT)
-    c.drawString(M + indent + 5 * mm, y, label)
-    yy = text(M + indent + 5 * mm, y, detail, 'Sans', 8.6, MUTED, maxw=CW - indent - 5 * mm)
-    return yy - 3 * mm
+    style = ParagraphStyle('bullet', fontName='Sans', fontSize=8.6, leading=11.5, textColor=MUTED)
+    p = Paragraph(f'<font name="Sans-Bold" color="#E8E6E3">{escape(label)}</font>  {escape(detail)}', style)
+    _, h = p.wrap(CW - indent - 5 * mm, 100 * mm)
+    p.drawOn(c, x, y - h + 7.5)
+    return y - h - 2 * mm
 
 
 def dated_list(items, y, fontsize=8.4):
@@ -213,7 +217,7 @@ rect(M, img_y, CW, 102 * mm, colors.Color(0.04, 0.03, 0.05, alpha=0.45))
 
 c.setFont('Sans-Bold', 8)
 c.setFillColor(PRIMARY)
-c.drawString(M + 8 * mm, img_y + 86 * mm, 'BRIEF CURRICULAR GENERAL · EDICIÓN 2026')
+c.drawString(M + 8 * mm, img_y + 86 * mm, 'BRIEF CURRICULAR GENERAL · EDICIÓN DICIEMBRE 2026')
 text(M + 8 * mm, img_y + 66 * mm, 'JOSÉ ALEJANDRO', 'Serif', 37, TEXT)
 text(M + 8 * mm, img_y + 51 * mm, 'ARMENTA ÁGUILA', 'Serif', 37, TEXT)
 line(M + 8 * mm, img_y + 45 * mm, M + 94 * mm, img_y + 45 * mm, PRIMARY, 1.2)
@@ -223,7 +227,7 @@ y = img_y - 12 * mm
 colw = (CW - 8 * mm) / 2
 for x, head, copy in [
     (M, 'EL ARRANQUE', 'Dibujo y fotografía; formación en la Facultad de Diseño, Arte y Arquitectura de la UAT.'),
-    (M + colw + 8 * mm, 'EL OFICIO', '28 exposiciones, mappings y series fotográficas construidas entre Tlaxcala y México.'),
+    (M + colw + 8 * mm, 'EL OFICIO', '29 exposiciones, mappings y series fotográficas construidas entre Tlaxcala y México.'),
 ]:
     rect(x, y - 42 * mm, colw, 42 * mm, SURFACE, LINE)
     text(x + 5 * mm, y - 10 * mm, head, 'Sans-Bold', 8, PRIMARY)
@@ -252,7 +256,9 @@ y = section_title(1, 'Perfil', y)
 profile = ('Artista visual y fotógrafo mexicano, egresado de la Facultad de Diseño, Arte y Arquitectura de la UAT. '
            'Trabajo entre la fotografía del automóvil, el arte digital y la tecnología: pistas, carretera, naturaleza y vida cotidiana. '
            'Desde 2018 sumo experiencia en proyectos culturales —museografía, montaje, ilustración, animación y web— y desde 2022 en video mapping, '
-           'con adaptaciones totales de sala como la de Cholombianos en el Museo de Arte de Tlaxcala (MAT).')
+           'con adaptaciones totales de sala como la de Cholombianos en el Museo de Arte de Tlaxcala (MAT). '
+           'En diciembre de 2026 presenté «Memoria Presente» en la Secretaría de Cultura de Tlaxcala con video mapping y montaje electrónico: '
+           'Arduino en piezas móviles con sensores de movimiento, iluminación RGB y proyección.')
 rect(M, y - 72 * mm, 52 * mm, 72 * mm, SURFACE2, LINE)
 image_box(RETRATO, M, y - 72 * mm, 52 * mm, 72 * mm)
 y2 = text(M + 60 * mm, y, profile, 'Sans', 9.6, TEXT, leading=15, maxw=CW - 60 * mm)
@@ -273,6 +279,7 @@ for label, detail in [
     ('Fotografía', 'composición, luz, barrido de movimiento, documental y retrato.'),
     ('Postproducción', 'edición digital y tratamiento de imagen.'),
     ('Mapping', 'proyección sobre arquitectura y objetos; adaptación de sala.'),
+    ('Montaje electrónico', 'Arduino, sensores de movimiento e iluminación RGB.'),
     ('Diseño', 'identidad visual, ilustración y contenido para marcas.'),
     ('Web', 'desarrollo de sitios y plataformas para proyectos culturales.'),
 ]:
@@ -286,6 +293,8 @@ base_page('02 / EXPERIENCIA', 3)
 y = H - M - 20 * mm
 y = section_title(4, 'Experiencia y proyectos', y)
 EXP = [
+    ('Memoria Presente — Secretaría de Cultura de Tlaxcala', 'dic 2026 — feb 2027',
+     'Pieza de video mapping y montaje: programé los Arduino de piezas móviles con detección de movimiento al paso del público y configuré luces RGB en una sala y un proyector en otra. Exposición colectiva de 115 obras, curaduría de Alan Peña Nezahuatl; hasta el 28 de febrero de 2027.'),
     ('Museo de la Memoria del Estado de Tlaxcala', 'sep 2022 — mar 2023',
      'Multimedia: fotografía 360°, video y documental. Curso de fotografía infantil con Lo Hecho en México A.C. y Nikon. Montaje de exposiciones temporales y eventos: Día Naranja, Noches de la Memoria, SEDIF, 6to Coloquio en Artes Visuales y “Pintar el lienzo de Tlaxcala”. Escenografía y escultura para Día de Muertos; atención al público y coordinación con dirección.'),
     ('Palacio de Cultura, La Colmena (Tlaxcala)', 'jun 2021 — nov 2022',
@@ -325,8 +334,8 @@ c.showPage()
 # ——— 04 EXPOSICIONES MAT ———
 base_page('03 / MUSEOGRAFÍA', 4)
 y = H - M - 20 * mm
-y = section_title(6, 'Participaciones museográficas · MAT', y)
-y = text(M, y, '13 exposiciones en el Museo de Arte de Tlaxcala · montaje, curaduría y mantenimiento', 'Sans', 8.8, MUTED, maxw=CW) - 3 * mm
+y = section_title(6, 'Exposiciones · MAT y Secretaría de Cultura', y)
+y = text(M, y, '13 exposiciones en el Museo de Arte de Tlaxcala + 1 en la Secretaría de Cultura de Tlaxcala', 'Sans', 8.8, MUTED, maxw=CW) - 3 * mm
 MAT = [
     ('Federico Silva, lucha y fraternidad. El triunfo de la rebeldía', 'MAY—AGO 2023'),
     ('Sembrador de Nubes — Desiderio Hernández Xochitiotzin · video mapping en fachada', 'OCT 2023—ENE 2024'),
@@ -343,13 +352,20 @@ MAT = [
     ('Amador Montes: Dibujos, Gráfica, Escultura, Pintura y Experiencia Inmersiva', 'AGO—NOV 2026'),
 ]
 y = dated_list(MAT, y, 8.4)
+y -= 5 * mm
+rect(M, y - 2 * mm, CW, 9 * mm, SURFACE, LINE)
+c.setFont('Sans-Bold', 9.2); c.setFillColor(TEXT)
+c.drawString(M + 3 * mm, y, 'Secretaría de Cultura de Tlaxcala · 01 exposición')
+y = dated_list([
+    ('Memoria Presente · video mapping y montaje electrónico', 'DIC 2026—FEB 2027'),
+], y - 12 * mm, 8.4) - 3 * mm
 y = photo_band(AMADOR_SEQ2, y, 62 * mm, 'Amador Montes: experiencia inmersiva en el MAT, agosto—noviembre 2026.', 'MAPPING EN SALA')
 c.showPage()
 
 # ——— 05 EXPOSICIONES RESTO + SERIES ———
 base_page('03 / MUSEOGRAFÍA', 5)
 y = H - M - 20 * mm
-y = section_title(7, 'Participaciones museográficas · recintos', y)
+y = section_title(7, 'Exposiciones · otros recintos', y)
 OTROS = [
     ('Museo de la Memoria · 04 exposiciones', [
         ('Pintar el Lienzo de Tlaxcala', 'DIC 2022—MAR 2023'),

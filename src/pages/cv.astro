@@ -3,6 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const EXPOS: { recinto: string; items: { t: string; f: string }[] }[] = [
 	{
+		recinto: 'Secretaría de Cultura de Tlaxcala',
+		items: [
+			{ t: 'Memoria Presente · video mapping y montaje electrónico', f: 'DIC 2026—FEB 2027' },
+		],
+	},
+	{
 		recinto: 'Museo de Arte de Tlaxcala (MAT)',
 		items: [
 			{ t: 'Federico Silva, lucha y fraternidad. El triunfo de la rebeldía', f: 'MAY—AGO 2023' },
@@ -195,7 +201,7 @@ const EXPERIENCIA: Experiencia[] = [
 					<article><h3>Genesis Arts Studio</h3><p class="apagado">Cofundador</p><ul><li>Diseño, sitios web y contenido para marcas y artistas.</li></ul></article>
 				</section>
 				<section><h2 class="media">Participaciones museográficas</h2>
-					<p>{TOTAL_EXPOS} participaciones en montaje, curaduría y mantenimiento entre 2022 y 2026.</p>
+					<p>{TOTAL_EXPOS} exposiciones entre 2022 y 2026: {TOTAL_EXPOS - 1} desde la producción —montaje, curaduría y mantenimiento— y «Memoria Presente», con obra propia y montaje.</p>
 					{EXPOS.map((g) => <article><h3>{g.recinto}</h3><ul class="expos">{g.items.map((it) => <li><span>{it.t.replace(/ [—·] /g, '. ').replace('. video', '. Video')}</span><span class="apagado">{it.f.toLowerCase().replaceAll('—', ' a ').replaceAll(' · ', ', ')}</span></li>)}</ul></article>)}
 				</section>
 				<section><h2 class="media">Series fotográficas</h2>
