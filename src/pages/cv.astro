@@ -54,7 +54,23 @@ const EXPOS: { recinto: string; items: { t: string; f: string }[] }[] = [
 
 const TOTAL_EXPOS = EXPOS.reduce((acc, g) => acc + g.items.length, 0);
 
-const EXPERIENCIA = [
+type Experiencia = {
+	lugar: string;
+	fecha: string;
+	puntos: string[];
+	enlace?: { href: string; texto: string };
+};
+
+const EXPERIENCIA: Experiencia[] = [
+	{
+		lugar: 'Memoria Presente — Secretaría de Cultura de Tlaxcala',
+		fecha: 'dic 2026 — feb 2027',
+		puntos: [
+			'Pieza de video mapping en la exposición colectiva «Memoria Presente», inaugurada el 18 de diciembre de 2026 con curaduría de Alan Peña Nezahuatl.',
+			'115 obras de pintura, dibujo, fotografía, escultura e instalación; abierta hasta el 28 de febrero de 2027.',
+		],
+		enlace: { href: '/bitacora/memoria-presente/', texto: 'Ver registro en la bitácora' },
+	},
 	{
 		lugar: 'Museo de la Memoria del Estado de Tlaxcala',
 		fecha: 'sep 2022 — mar 2023',
@@ -170,10 +186,10 @@ const EXPERIENCIA = [
 			</aside>
 			<div>
 				<section><h2 class="media">Perfil</h2>
-					<p>Artista visual y fotógrafo mexicano, egresado de la Facultad de Diseño, Arte y Arquitectura de la UAT. Trabajo entre la fotografía del automóvil, el arte digital y la tecnología: pistas, carretera, naturaleza y vida cotidiana. Desde 2018 sumo experiencia en proyectos culturales (museografía, montaje, ilustración, animación y web) y desde 2022 en video mapping, con adaptaciones totales de sala como la de Cholombianos en el Museo de Arte de Tlaxcala (MAT).</p>
+					<p>Artista visual y fotógrafo mexicano, egresado de la Facultad de Diseño, Arte y Arquitectura de la UAT. Trabajo entre la fotografía del automóvil, el arte digital y la tecnología: pistas, carretera, naturaleza y vida cotidiana. Desde 2018 sumo experiencia en proyectos culturales (museografía, montaje, ilustración, animación y web) y desde 2022 en video mapping, con adaptaciones totales de sala como la de Cholombianos en el Museo de Arte de Tlaxcala (MAT). En diciembre de 2026 presenté una pieza de video mapping en la exposición colectiva «Memoria Presente» de la Secretaría de Cultura de Tlaxcala.</p>
 				</section>
 				<section><h2 class="media">Experiencia y proyectos</h2>
-					{EXPERIENCIA.map((e) => <article><h3>{e.lugar}</h3><p class="apagado">{e.fecha}</p><ul>{e.puntos.map((p) => <li>{p}</li>)}</ul></article>)}
+					{EXPERIENCIA.map((e) => <article><h3>{e.lugar}</h3><p class="apagado">{e.fecha}</p><ul>{e.puntos.map((p) => <li>{p}</li>)}</ul>{e.enlace && <a class="flecha" href={e.enlace.href}>{e.enlace.texto}</a>}</article>)}
 					<article><h3>Genesis Arts Studio</h3><p class="apagado">Cofundador</p><ul><li>Diseño, sitios web y contenido para marcas y artistas.</li></ul></article>
 				</section>
 				<section><h2 class="media">Participaciones museográficas</h2>
@@ -185,7 +201,7 @@ const EXPERIENCIA = [
 				</section>
 			</div>
 		</div>
-		<p class="chica apagado">Actualizado en agosto de 2026. Referencias académicas y profesionales disponibles a solicitud. <a href="/exposiciones/">Detalle de las exposiciones</a></p>
+		<p class="chica apagado">Actualizado en diciembre de 2026. Referencias académicas y profesionales disponibles a solicitud. <a href="/exposiciones/">Detalle de las exposiciones</a></p>
 	</main>
 </BaseLayout>
 <script>document.getElementById('imprimir')!.addEventListener('click', () => print());</script>
