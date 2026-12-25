@@ -20,10 +20,10 @@ function imagesIn(rel, keep = /\.(webp|jpe?g|png)$/i) {
 }
 
 const cinta = [
-  { src: '/video/mapping/amador-montes/secuencia-01.mp4', poster: '/img/mapping/amador-montes/secuencia-01.webp', name: 'Amador Montes · 01' },
-  { src: '/video/mapping/amador-montes/secuencia-02.mp4', poster: '/img/mapping/amador-montes/secuencia-02.webp', name: 'Amador Montes · 02' },
-  { src: '/video/mapping/museo-memoria-juego-pelota/secuencia-01.mp4', poster: '/img/mapping/museo-memoria-juego-pelota/secuencia-01.webp', name: 'Juego de pelota · 01' },
-  { src: '/video/mapping/museo-memoria-juego-pelota/secuencia-02.mp4', poster: '/img/mapping/museo-memoria-juego-pelota/secuencia-02.webp', name: 'Juego de pelota · 02' },
+  { src: '/videos/mapping/amador-montes/secuencia-01.mp4', poster: '/img/mapping/amador-montes/secuencia-01.webp', name: 'Amador Montes · 01' },
+  { src: '/videos/mapping/amador-montes/secuencia-02.mp4', poster: '/img/mapping/amador-montes/secuencia-02.webp', name: 'Amador Montes · 02' },
+  { src: '/videos/mapping/museo-memoria-juego-pelota/secuencia-01.mp4', poster: '/img/mapping/museo-memoria-juego-pelota/secuencia-01.webp', name: 'Juego de pelota · 01' },
+  { src: '/videos/mapping/museo-memoria-juego-pelota/secuencia-02.mp4', poster: '/img/mapping/museo-memoria-juego-pelota/secuencia-02.webp', name: 'Juego de pelota · 02' },
 ];
 
 const proyectos = [

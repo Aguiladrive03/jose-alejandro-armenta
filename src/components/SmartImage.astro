@@ -4,7 +4,7 @@
  *
  * Usa src/data/image-manifest.json (generado por scripts/optimize-images.mjs)
  * para conocer el ancho/alto real de cada master y las variantes ligeras
- * disponibles en /img/light/480 y /img/light/960.
+ * disponibles en /img/ligeras/480 y /img/ligeras/960.
  *
  * - Emite width/height → evita CLS.
  * - Emite srcset/sizes → el navegador descarga la variante adecuada.
@@ -52,7 +52,7 @@ const clean = src
 
 const meta = (manifest as Record<string, Entry>)[clean];
 const available = (meta?.v ?? []).filter((w) => !widths || widths.includes(w));
-const lightUrl = (w: number) => clean.replace(/^\/img\//, `/img/light/${w}/`);
+const lightUrl = (w: number) => clean.replace(/^\/img\//, `/img/ligeras/${w}/`);
 const srcset = meta
 	? [...available.map((w) => `${lightUrl(w)} ${w}w`), `${clean} ${meta.w}w`].join(', ')
 	: undefined;

@@ -31,7 +31,7 @@ export const fecha = (d: string) =>
 export function img(f: Foto, alt: string, sizes: string, man?: Manifiesto) {
 	const m = man?.[f.src];
 	const w = f.width ?? m?.w, h = f.height ?? m?.h;
-	const srcset = f.srcset ?? (m ? [...m.v.map((a) => `${encodeURI(f.src.replace('/img/', `/img/light/${a}/`))} ${a}w`), `${encodeURI(f.src)} ${m.w}w`].join(', ') : '');
+	const srcset = f.srcset ?? (m ? [...m.v.map((a) => `${encodeURI(f.src.replace('/img/', `/img/ligeras/${a}/`))} ${a}w`), `${encodeURI(f.src)} ${m.w}w`].join(', ') : '');
 	return `<img src="${esc(encodeURI(decodeURI(f.src)))}"${srcset ? ` srcset="${esc(srcset)}" sizes="${sizes}"` : ''}${w ? ` width="${w}" height="${h}"` : ''} alt="${esc(alt)}" loading="lazy" decoding="async">`;
 }
 const prop = (f: Foto, man?: Manifiesto) => {
@@ -56,13 +56,13 @@ ${f.length ? `<div class="muro">${f.map((x) => pieza(x, x.alt || `${e.title}: ${
 }
 
 const carpeta = (p: Proyecto) => String(p.videoDir ?? '').replace(/^\/+|\/+$/g, '');
-export const videoDe = (p: Proyecto) => p.video || (p.videoDir ? `/video/${carpeta(p)}/secuencia-01.mp4` : '');
+export const videoDe = (p: Proyecto) => p.video || (p.videoDir ? `/videos/${carpeta(p)}/secuencia-01.mp4` : '');
 const posterDe = (p: Proyecto) => p.poster || (p.videoDir ? `/img/${carpeta(p)}/secuencia-01.webp` : '');
 
 export function proyectos(lista: Proyecto[], extra: { src: string; poster: string; name: string }[] = [], man?: Manifiesto) {
 	return lista.filter((p) => p.status !== 'draft').map((p) => {
 		const v = videoDe(p);
-		const dir = p.videoDir ? `/video/${carpeta(p)}/` : '';
+		const dir = p.videoDir ? `/videos/${carpeta(p)}/` : '';
 		const videos = [...(v ? [{ src: v, poster: posterDe(p) }] : []), ...extra.filter((c) => dir && c.src.startsWith(dir) && c.src !== v)];
 		return `<section class="proyecto" id="${esc(p.key)}">
 <header><h2 class="grande">${esc(p.titulo)}</h2><div><p>${esc(p.meta === p.meta.toUpperCase() ? titulo(p.meta) : p.meta.replace(/\b[A-Z]{3}\b/g, (x) => (SIGLAS.test(x) ? x : x.toLowerCase())))}</p><p class="apagado columna">${esc(p.desc)}</p></div></header>

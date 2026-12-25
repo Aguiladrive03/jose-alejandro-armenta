@@ -8,7 +8,7 @@ async function walk(dir) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) {
-      if (e.name === 'light') continue;
+      if (e.name === 'ligeras') continue;
       await walk(p);
     } else if (/\.(webp|jpe?g|png)$/i.test(e.name)) files.push(p);
   }
@@ -18,7 +18,7 @@ await walk(root);
 const rows = [];
 for (const f of files) {
   const [m, st] = await Promise.all([sharp(f).metadata(), stat(f)]);
-  const light = path.join(path.dirname(f), '..', 'light', path.relative(root, f));
+  const light = path.join(path.dirname(f), '..', 'ligeras', path.relative(root, f));
   let lw = null;
   try { lw = (await sharp(light).metadata()).width; } catch {}
   rows.push({ f, w: m.width, h: m.height, kb: st.size / 1024, light: light.replace(/\\/g, '/'), lw });

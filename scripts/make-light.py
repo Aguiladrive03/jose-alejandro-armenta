@@ -1,4 +1,4 @@
-"""Genera variantes /img/light/<ruta> (800px, q72) de cada webp en /img.
+"""Genera variantes /img/ligeras/<ruta> (800px, q72) de cada webp en /img.
 Solo procesa imágenes que el sitio realmente sirve con el srcset de fondo.
 """
 from pathlib import Path
@@ -6,7 +6,7 @@ from PIL import Image
 
 ROOT = Path(r'C:\Users\armen\Downloads\Alejandro\astro\public')
 SRC = ROOT / 'img'
-DST = ROOT / 'img' / 'light'
+DST = ROOT / 'img' / 'ligeras'
 DST.mkdir(exist_ok=True)
 
 TARGET = 800
@@ -47,4 +47,4 @@ for f in sorted(SRC.rglob('*.webp')):
     ok += 1
 
 print(f'\nresized: {ok} | already-small: {skip} | errors: {err}')
-print(f'total: {total_before/1e6:.1f}MB -> {total_after/1e6:.1f}MB (light)')
+print(f'total: {total_before/1e6:.1f}MB -> {total_after/1e6:.1f}MB (ligeras)')

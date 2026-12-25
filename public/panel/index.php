@@ -875,7 +875,7 @@ function nav_active(string $s, string $section): string { return $s === $section
         <h3>Video y poster</h3>
         <p class="muted small" style="margin-top:-4px">Sube un MP4 <strong>ya optimizado</strong> (960 px, H.264) o pega su URL. El hosting no recomprime video. Si subes el MP4 sin poster, se intentará tomar un fotograma automáticamente en tu navegador.</p>
         <div class="row">
-          <div class="field"><label>URL del video (MP4/WebM)</label><input type="text" name="video_url" value="<?php echo h($current['video'] ?? ''); ?>" placeholder="/video/mapping/mi-proyecto.mp4 o https://…"></div>
+          <div class="field"><label>URL del video (MP4/WebM)</label><input type="text" name="video_url" value="<?php echo h($current['video'] ?? ''); ?>" placeholder="/videos/mapping/mi-proyecto.mp4 o https://…"></div>
           <div class="field"><label>URL del poster</label><input type="text" name="poster_url" value="<?php echo h($current['poster'] ?? ''); ?>" placeholder="/img/… o /uploads/…"></div>
         </div>
         <div class="row">

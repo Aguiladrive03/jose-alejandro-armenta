@@ -18,5 +18,5 @@
 # Imagenes y videos: 30 dias (mismo criterio que .htaccess).
 /img/*
   Cache-Control: public, max-age=2592000
-/video/*
+/videos/*
   Cache-Control: public, max-age=2592000

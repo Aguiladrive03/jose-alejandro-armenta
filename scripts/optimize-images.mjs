@@ -4,7 +4,7 @@
  * - Guarda una copia intacta de cada master en .image-originals/ (fuera del build).
  * - Reescribe el master en su ruta original: máx. 2000 px de lado largo, WebP q78,
  *   metadatos fuera. Las páginas siguen apuntando a la misma ruta.
- * - Genera variantes ligeras reales en /img/light/480 y /img/light/960.
+ * - Genera variantes ligeras reales en /img/ligeras/480 y /img/ligeras/960.
  * - Escribe src/data/image-manifest.json con el ancho/alto real de cada master,
  *   para que <SmartImage> emita srcset y width/height correctos.
  *
@@ -20,7 +20,7 @@ import sharp from 'sharp';
 
 const ROOT = process.cwd();
 const IMG = path.join(ROOT, 'public', 'img');
-const LIGHT = path.join(IMG, 'light');
+const LIGHT = path.join(IMG, 'ligeras');
 const BACKUP = path.join(ROOT, '.image-originals', 'img');
 const MANIFEST = path.join(ROOT, 'src', 'data', 'image-manifest.json');
 const WIDTHS = [480, 960];
@@ -34,7 +34,7 @@ async function walk(dir, out = []) {
 	for (const e of await readdir(dir, { withFileTypes: true })) {
 		const p = path.join(dir, e.name);
 		if (e.isDirectory()) {
-			if (e.name === 'light') continue;
+			if (e.name === 'ligeras') continue;
 			await walk(p, out);
 		} else if (/\.(webp|jpe?g|png)$/i.test(e.name)) {
 			out.push(p);
@@ -72,7 +72,7 @@ try {
 	previous = JSON.parse(readFileSync(MANIFEST, 'utf8'));
 } catch {}
 
-// Limpia el árbol antiguo /img/light/<categoría> (variantes de 800 px), dejando
+// Limpia el árbol antiguo /img/ligeras/<categoría> (variantes de 800 px), dejando
 // intactas las carpetas numéricas nuevas.
 async function cleanLegacy(dir) {
 	if (!existsSync(dir)) return;

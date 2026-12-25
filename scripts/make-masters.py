@@ -1,12 +1,12 @@
 """Genera webp master (1600px, q84) para cada jpg/png bajo /img que no tenga
-webp del mismo basename. Después regenera variantes /img/light (800px q72).
+webp del mismo basename. Después regenera variantes /img/ligeras (800px q72).
 No toca los webp existentes ni light/bg.
 """
 from pathlib import Path
 from PIL import Image, ImageOps
 
 ROOT = Path(r'C:\Users\armen\Downloads\Alejandro\astro\public\img')
-SKIP = {ROOT / 'light', ROOT / 'bg'}
+SKIP = {ROOT / 'ligeras', ROOT / 'bg'}
 
 MASTER_W = 1600
 MASTER_Q = 84

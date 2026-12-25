@@ -14,7 +14,7 @@ const EXPOS: { recinto: string; items: { t: string; f: string }[] }[] = [
 			{ t: 'Conoides — Jesús Mayagoitia', f: 'MAR 2025' },
 			{ t: 'Tesauro: seis términos de la pintura del siglo XX — Colección BBVA', f: 'ABR—JUN 2025' },
 			{ t: 'Sensacional de Diseño Mexicano', f: 'JUL—SEP 2025' },
-			{ t: 'El tiempo no es nada, el presente lo es todo. Tlaxcala 500 años', f: 'OCT 2025—ENE 2026' },
+			{ t: 'El tiempo no es nada, el presente lo es todo. Tlaxcala 500 años · MAT y Pinacoteca', f: 'OCT 2025—ENE 2026' },
 			{ t: 'Cholombianos', f: 'FEB—ABR 2026' },
 			{ t: 'Crear Imparable', f: 'MAR—MAY 2026' },
 			{ t: 'Amador Montes: Dibujos, Gráfica, Escultura, Pintura y Experiencia Inmersiva', f: 'AGO—NOV 2026' },
@@ -197,7 +197,7 @@ const EXPERIENCIA: Experiencia[] = [
 					{EXPOS.map((g) => <article><h3>{g.recinto}</h3><ul class="expos">{g.items.map((it) => <li><span>{it.t.replace(/ [—·] /g, '. ').replace('. video', '. Video')}</span><span class="apagado">{it.f.toLowerCase().replaceAll('—', ' a ').replaceAll(' · ', ', ')}</span></li>)}</ul></article>)}
 				</section>
 				<section><h2 class="media">Series fotográficas</h2>
-					<p>Desfile 15 de Septiembre (2023), Autódromo (2023–2024), Veracruz, el Fox (2024), Vida cotidiana (2025)</p>
+					<p>Autódromo (2023–2024), Día de Muertos (2024), Desfile 15 de Septiembre (2023), Veracruz, el Fox (2024), Vida cotidiana (2023–2025), Caminata fotográfica (2023)</p>
 				</section>
 			</div>
 		</div>

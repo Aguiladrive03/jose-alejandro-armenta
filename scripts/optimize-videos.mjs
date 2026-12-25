@@ -1,5 +1,5 @@
 /**
- * Recomprime los vídeos de /public/video sin cambiar las URLs.
+ * Recomprime los vídeos de /public/videos sin cambiar las URLs.
  * Guarda el original en .video-originals/ (fuera del build) y deja un H.264
  * con faststart, sin audio, 960 px de ancho y CRF 31: en el lightbox se ven
  * igual y pesan ~35 % menos que a 720p con el mismo CRF.
@@ -13,7 +13,7 @@ import { spawn } from 'node:child_process';
 import ffmpeg from 'ffmpeg-static';
 
 const ROOT = process.cwd();
-const VIDEO = path.join(ROOT, 'public', 'video');
+const VIDEO = path.join(ROOT, 'public', 'videos');
 const BACKUP = path.join(ROOT, '.video-originals', 'video');
 const SETTINGS = path.join(ROOT, '.video-originals', 'settings.json');
 const FORCE = process.argv.includes('--force');

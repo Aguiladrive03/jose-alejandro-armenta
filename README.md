@@ -34,7 +34,7 @@ Scripts auxiliares (procesamiento de medios):
 
 ```sh
 pnpm images       # optimiza imágenes originales -> public/img
-pnpm videos       # optimiza videos originales -> public/video
+pnpm videos       # optimiza videos originales -> public/videos
 pnpm og           # genera fallbacks Open Graph
 ```
 
@@ -45,7 +45,7 @@ pnpm og           # genera fallbacks Open Graph
 ├── public/                # estáticos servidos tal cual
 │   ├── data/              # bitacora.json, exposiciones.json, mapping.json (contenido)
 │   ├── panel/             # panel privado PHP (config.example.php, index.php, lib.php)
-│   ├── img/ video/ fonts/
+│   ├── img/ videos/ fonts/
 │   └── brief-curriculum.pdf
 ├── src/
 │   ├── pages/             # rutas (.astro)
