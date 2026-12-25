@@ -23,6 +23,65 @@
   ],
   "proyectos": [
     {
+      "key": "memoria-presente",
+      "num": "06",
+      "titulo": "Memoria Presente",
+      "meta": "Secretaría de Cultura de Tlaxcala · DIC 2026 — FEB 2027",
+      "desc": "Video mapping en la exposición colectiva «Memoria Presente», inaugurada el 18 de diciembre de 2026 en la Secretaría de Cultura de Tlaxcala. Abierta hasta el 28 de febrero de 2027.",
+      "videoDir": "mapping/memoria-presente",
+      "poster": "/img/mapping/memoria-presente/portada.webp",
+      "fotos": [
+        {
+          "src": "/img/mapping/memoria-presente/proyector-01.webp",
+          "nombre": "Proyector 1 · Agua 1",
+          "nota": "Salida de 1280 × 720 px · panorama de agua",
+          "alt": "Proyector 1: división izquierda del panorama de agua (Agua 1)"
+        },
+        {
+          "src": "/img/mapping/memoria-presente/proyector-02.webp",
+          "nombre": "Proyector 2 · Agua 2",
+          "nota": "Salida de 1280 × 720 px · panorama de agua",
+          "alt": "Proyector 2: segunda división del panorama de agua (Agua 2)"
+        },
+        {
+          "src": "/img/mapping/memoria-presente/proyector-03.webp",
+          "nombre": "Proyector 3 · Agua 3",
+          "nota": "Salida de 1280 × 720 px · panorama de agua",
+          "alt": "Proyector 3: división central del panorama de agua (Agua 3)"
+        },
+        {
+          "src": "/img/mapping/memoria-presente/proyector-04.webp",
+          "nombre": "Proyector 4 · Agua 4",
+          "nota": "Salida de 1280 × 720 px · panorama de agua",
+          "alt": "Proyector 4: cuarta división del panorama de agua (Agua 4)"
+        },
+        {
+          "src": "/img/mapping/memoria-presente/proyector-05.webp",
+          "nombre": "Proyector 5 · Agua 5",
+          "nota": "Salida de 1280 × 720 px · panorama de agua",
+          "alt": "Proyector 5: división derecha del panorama de agua (Agua 5)"
+        },
+        {
+          "src": "/img/mapping/memoria-presente/muro-limpio.webp",
+          "nombre": "Muro limpio",
+          "nota": "La galería antes del desgaste",
+          "alt": "Muro limpio: pared de galería con cuadros en buen estado"
+        },
+        {
+          "src": "/img/mapping/memoria-presente/muro-abandonado.webp",
+          "nombre": "Muro abandonado",
+          "nota": "La galería después del deterioro",
+          "alt": "Muro abandonado: pared de galería deteriorada"
+        },
+        {
+          "src": "/img/mapping/memoria-presente/desierto.webp",
+          "nombre": "Desierto",
+          "nota": "Tierra seca y troncos",
+          "alt": "Desierto: panorama de tierra seca con troncos"
+        }
+      ]
+    },
+    {
       "key": "proyecto-individual-mat",
       "num": "00",
       "titulo": "Proyecto individual",

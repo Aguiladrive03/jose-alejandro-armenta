@@ -81,10 +81,18 @@ export function entradas(posts: Entrada[], man?: Manifiesto) {
 <span class="mini">${foto(p, man)}</span><span class="que"><span class="media">${esc(p.title)}</span><span>${esc(p.description)}</span><span class="chica apagado">${fecha(p.date)}${p.series ? `. ${esc(p.series === 'AutoS' ? 'Autos' : p.series)}` : ''}</span></span></a></li>`).join('');
 }
 
+/** En el cuerpo, una imagen con extensión de video se vuelve un reproductor con póster derivado /img/… */
+const VIDEO = /\.(mp4|webm)(?:[?#].*)?$/i;
+const videoHtml = (src: string, alt: string) => {
+	const tipo = /\.webm(?:[?#].*)?$/i.test(src) ? 'video/webm' : 'video/mp4';
+	const poster = src.replace(/\.(mp4|webm)(?:[?#].*)?$/i, '.webp').replace(/^\/video\//, '/img/');
+	return `<video controls muted playsinline preload="metadata" poster="${poster}" aria-label="${alt}"><source src="${src}" type="${tipo}"></video>`;
+};
+
 export function markdown(md = '') {
 	const linea = (s: string) =>
 		esc(s.replace(/ ↗\]/g, ']'))
-			.replace(/!\[([^\]]*)\]\(((?:[^()]|\([^()]*\))+)\)/g, '<img src="$2" alt="$1" loading="lazy" decoding="async">')
+			.replace(/!\[([^\]]*)\]\(((?:[^()]|\([^()]*\))+)\)/g, (_, alt, src) => (VIDEO.test(src) ? videoHtml(src, alt) : `<img src="${src}" alt="${alt}" loading="lazy" decoding="async">`))
 			.replace(/\[([^\]]+)\]\(((?:[^()]|\([^()]*\))+)\)/g, '<a href="$2">$1</a>')
 			.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
 			.replace(/\*([^*]+)\*/g, '<em>$1</em>');
@@ -101,7 +109,7 @@ export function markdown(md = '') {
 		if (cita) { if (p.length || l.length) cerrar(); q.push(cita[1]); }
 		else if (item) { if (p.length || q.length) cerrar(); l.push(item[1]); }
 		else if (!s.trim()) cerrar();
-		else if (im) { cerrar(); html += `<p><img src="${esc(encodeURI(im[2]))}" alt="${esc(im[1])}" loading="lazy" decoding="async"></p>`; }
+		else if (im) { cerrar(); const alt = esc(im[1]), src = esc(encodeURI(im[2])); html += `<p>${VIDEO.test(src) ? videoHtml(src, alt) : `<img src="${src}" alt="${alt}" loading="lazy" decoding="async">`}</p>`; }
 		else if (h) { cerrar(); const n = h[1].length + 1; html += `<h${n}>${linea(h[2])}</h${n}>`; }
 		else { if (q.length || l.length) cerrar(); p.push(s); }
 	}
