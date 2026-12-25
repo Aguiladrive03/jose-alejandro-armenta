@@ -27,7 +27,7 @@
       "num": "06",
       "titulo": "Memoria Presente",
       "meta": "Secretaría de Cultura de Tlaxcala · DIC 2026 — FEB 2027",
-      "desc": "Video mapping en la exposición colectiva «Memoria Presente», inaugurada el 18 de diciembre de 2026 en la Secretaría de Cultura de Tlaxcala. Abierta hasta el 28 de febrero de 2027.",
+      "desc": "Video mapping y montaje electrónico en la exposición colectiva «Memoria Presente», inaugurada el 18 de diciembre de 2026 en la Secretaría de Cultura de Tlaxcala. Programación de Arduino en piezas móviles con detección de movimiento al paso del público, iluminación RGB en una sala y proyección en otra. Abierta hasta el 28 de febrero de 2027.",
       "videoDir": "mapping/memoria-presente",
       "poster": "/img/mapping/memoria-presente/portada.webp",
       "fotos": [
